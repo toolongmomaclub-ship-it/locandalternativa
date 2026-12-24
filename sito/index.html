@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LocandAlternativa, ristopub a Villa Pompeiana, Zelo Buon Persico</title>
+<meta name="description" content="Ristopub a Villa Pompeiana, Zelo Buon Persico. Hamburger, carne alla griglia, taglieri da dividere e birre artigianali. In campagna, tra Milano e Lodi.">
+<meta name="theme-color" content="#15100c">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="LocandAlternativa"><meta property="og:description" content="Ristopub a Villa Pompeiana, Zelo Buon Persico. Hamburger, carne alla griglia, taglieri da dividere e birre artigianali. In campagna, tra Milano e Lodi.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="font/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23eba53c'/%3E%3Cpath d='M8 11h13v14H8zM21 14h2a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-2' fill='none' stroke='%2315100c' stroke-width='2.500'/%3E%3Cpath d='M7 11q0-4 4-4 2-3 5-1 5-1 6 5z' fill='%2315100c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Oswald";font-weight:500;font-display:swap;src:url(font/oswald-500.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-weight:700;font-display:swap;src:url(font/oswald-700.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:400;font-display:swap;src:url(font/public-400.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:600;font-display:swap;src:url(font/public-600.woff2) format("woff2")}
+:root{--p:#15100c;--a:#eba53c;--c:#f6eddd;--sua:#1b1209;--scuro2:#0d0906;--tenue:#cdbda4;--ink:#23180e;--ink2:#665440;--t:Oswald,"Arial Narrow",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--p);color:var(--c);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--t);font-weight:700;text-transform:uppercase;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.200vw,62px)}h3{font-size:clamp(25px,2.600vw,31px)}
+p,ul,fieldset{margin:0;padding:0;border:0}ul{list-style:none}a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+.dentro{max-width:1200px;margin-inline:auto;padding:clamp(60px,8.500vw,118px) max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+@media(min-width:1000px){.dentro{padding-inline:40px}}
+#salta{position:absolute;left:-999px;z-index:20;background:var(--a);color:var(--sua);padding:12px 18px}#salta:focus{left:8px;top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:2px solid currentColor;border-radius:6px;font:600 17px/1.2 "Public Sans",sans-serif;text-decoration:none;background:none;color:inherit;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}.btn.pieno{background:var(--a);border-color:var(--a);color:var(--sua)}
+@media(hover:hover){.btn:hover{background:var(--c);border-color:var(--c);color:var(--ink)}.chiara .btn:hover,.ambra .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--c)}}
+.ic{width:20px;height:20px;fill:currentColor;flex:none}
+.azioni{display:flex;flex-wrap:wrap;gap:12px}
+#avviso{background:var(--c);color:var(--ink);font-size:14px;line-height:1.4;text-align:center}#avviso p{padding:8px 16px}
+/* testata */
+header{position:sticky;top:0;z-index:10;background:var(--p);border-bottom:1px solid #ffffff1f}
+header>div{max-width:1200px;margin:auto;padding:0 20px;min-height:66px;display:flex;align-items:center;gap:28px}
+.logo{font:700 22px var(--t);text-transform:uppercase;text-decoration:none}
+header nav{margin-left:auto;display:flex;gap:28px;align-items:center}header nav a{white-space:nowrap;text-decoration:none;padding:10px 0}header nav a:not(.btn):hover{color:var(--a)}
+header .btn{min-height:46px;padding:8px 20px}#apri{display:none}
+@media(min-width:1000px){header>div{padding-inline:40px}}
+@media(max-width:860px){#apri{display:inline-flex;margin:0 -14px 0 auto;border:0;padding:8px 14px}#apri:hover{background:none;color:var(--a)}header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--p);border-bottom:1px solid #ffffff1f;padding:6px 20px 20px;flex-direction:column;align-items:stretch;gap:0}header.aperto nav{display:flex}header nav a:not(.btn){font:500 25px var(--t);text-transform:uppercase;padding:13px 0;border-bottom:1px solid #ffffff1f}header nav .btn{margin-top:18px;min-height:54px}}
+/* apertura */
+#hero{position:relative;overflow:hidden;background:var(--scuro2);isolation:isolate}
+#hero img{position:absolute;z-index:-2;top:0;right:0;width:78%;height:100%;object-fit:cover;object-position:62% 60%}
+#hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--scuro2) 23%,#0d0906b8 45%,#0d090600 68%),linear-gradient(0deg,#0d0906a6,#0d090600 26%)}
+#hero .testo{max-width:1200px;margin:auto;padding:clamp(54px,8vw,104px) 40px;min-height:min(720px,calc(100svh - 150px));display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(46px,7.400vw,100px);line-height:1;max-width:7.400em}h1 em{font-style:normal;color:var(--a)}
+#hero p{font-size:clamp(18px,1.700vw,21px);max-width:26em;margin:22px 0 30px}
+@media(max-width:860px){#hero img{width:100%;height:min(calc(100% - 150px),130vw);object-position:50% 100%}#hero::before{background:linear-gradient(0deg,var(--scuro2) 150px,#0d0906e6 240px,#0d090600 420px)}#hero .testo{padding:0 20px 26px;min-height:clamp(400px,calc(100svh - 210px),700px);justify-content:flex-end}h1{font-size:clamp(34px,11.200vw,84px);max-width:none}#hero p{margin:12px 0 0}#hero .azioni{display:none}}
+#fatti{background:var(--scuro2);border-top:1px solid #ffffff1f}
+#fatti>div{max-width:1200px;margin:auto;padding:0 40px;display:grid;grid-template-columns:repeat(3,1fr)}#fatti>div>div{padding:24px 24px 26px 0}#fatti b{display:block;font:500 23px/1.25 var(--t)}#fatti a{color:var(--tenue);display:inline-block;padding:5px 0}#fatti a:hover{color:var(--a)}
+@media(max-width:860px){#fatti>div{grid-template-columns:1fr;padding:8px 20px}#fatti>div>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:12px 0;border-bottom:1px solid #ffffff1f}#fatti>div>div:last-child{border:0}#fatti b{font-size:20px}#fatti a{padding:10px 0}}
+/* menu */
+.chiara{background:var(--c);color:var(--ink)}.chiara :focus-visible,.ambra :focus-visible{outline-color:var(--ink)}
+.capo{display:grid;gap:16px 60px;margin-bottom:clamp(38px,5vw,66px)}.capo p{font-size:19px;max-width:32em}
+.colonne{display:grid;gap:clamp(48px,6vw,84px)}.colonne>div{display:grid;gap:clamp(48px,6vw,80px);align-content:start}
+@media(min-width:860px){.colonne{grid-template-columns:1fr 1fr}#menu .capo{grid-template-columns:1fr 1fr;align-items:end}}
+article img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;margin-bottom:26px}
+article h3{padding-bottom:14px;border-bottom:3px solid var(--ink)}
+article li{display:flex;justify-content:space-between;gap:22px;padding:16px 0;border-bottom:1px solid #23180e30}article li b{display:block;font-size:20px;line-height:1.3}article li span{color:var(--ink2)}article li strong{font:500 22px var(--t);white-space:nowrap}article .no b{text-decoration:line-through}
+.allergie{margin-top:clamp(40px,5vw,60px);font-weight:600}
+/* birre */
+#birre{position:relative;isolation:isolate;overflow:hidden;background:var(--scuro2)}#birre>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+#birre::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0d0906f2 22%,#0d0906b3 52%,#0d090626 82%)}
+#birre .dentro{padding-top:clamp(270px,33vw,430px)}#birre h2{max-width:13em}#birre p{font-size:19px;max-width:36em;margin:18px 0 30px}
+#birre ul{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff59}#birre li{font:500 clamp(18px,2.100vw,25px)/1.25 var(--t);padding:18px 16px 0 0}
+@media(max-width:560px){#birre ul{grid-template-columns:1fr}#birre li{padding:13px 0;border-bottom:1px solid #ffffff33}}
+/* locale */
+.ambra{background:var(--a);color:var(--sua)}.ambra .dentro,#recensioni .dentro,#prenota .dentro,#dove .dentro{display:grid;gap:44px 80px}
+@media(min-width:860px){.ambra .dentro{grid-template-columns:1.250fr 1fr;align-items:end}#recensioni .dentro{grid-template-columns:auto 1fr;align-items:center}#prenota .dentro{grid-template-columns:.850fr 1.150fr}#dove .dentro{grid-template-columns:1fr 1fr}}
+.ambra p{font-size:20px;margin-top:22px;max-width:32em}.ambra li{font:500 clamp(23px,2.600vw,31px)/1.2 var(--t);padding:16px 0;border-top:2px solid currentColor}
+/* recensioni */
+.voto strong{display:block;font:700 clamp(150px,21vw,270px)/.86 var(--t);color:var(--a);letter-spacing:-.03em}.voto p{font-size:19px;margin-top:clamp(34px,4vw,54px)}.voto small{display:block;color:var(--tenue);font-size:15px}
+#recensioni ul{margin:26px 0 24px}#recensioni li{font-size:clamp(18px,1.900vw,22px);padding:15px 0;border-bottom:1px solid #ffffff2b}#recensioni a{display:inline-block;padding:10px 0;font-weight:600;color:var(--a)}
+/* prenota */
+#prenota .capo{align-content:start;justify-items:start;margin:0}
+legend,label{display:block;font-weight:600;margin-bottom:9px;padding:0}label small{font-weight:400;font-size:15px}
+fieldset{margin-bottom:24px}.scelte{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:thin;scroll-snap-type:x proximity}#oo{flex-wrap:wrap}
+.scelte label{margin:0;flex:none;position:relative;cursor:pointer;scroll-snap-align:start}.scelte input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.scelte span{display:grid;place-items:center;align-content:center;min-width:66px;min-height:52px;padding:7px 13px;border:2px solid #23180e66;border-radius:6px;line-height:1.25;font-weight:600}.scelte small{font-weight:400;font-size:14px}.scelte b{font:500 23px/1.15 var(--t)}
+.scelte :checked+span{background:var(--ink);border-color:var(--ink);color:var(--c)}.scelte :focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+form input:not([type=radio]){width:100%;min-height:54px;padding:10px 14px;font:17px "Public Sans",sans-serif;color:var(--ink);background:#fff;border:2px solid #23180e80;border-radius:6px;color-scheme:light}form input::placeholder{color:#75644f}
+.due{display:grid;grid-template-columns:190px 1fr;gap:18px;margin-bottom:24px}@media(max-width:460px){.due{grid-template-columns:1fr;gap:24px}}
+.passo{display:grid;grid-template-columns:54px 1fr 54px;gap:4px}.passo button{border:2px solid #23180e66;border-radius:6px;background:none;color:var(--ink);font:600 24px/1 "Public Sans";cursor:pointer}.passo input{text-align:center;appearance:textfield;padding-inline:2px!important}.passo input::-webkit-inner-spin-button{appearance:none}
+#errore{color:#a02310;font-weight:600;min-height:1.6em;margin:12px 0}#modulo>.btn{width:100%}
+/* dove */
+#dove h2{font-size:clamp(32px,4vw,46px)}.ind{font:500 clamp(23px,2.700vw,32px)/1.3 var(--t);margin:22px 0 28px;max-width:15em}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:12px 0;border-bottom:1px solid #ffffff2b;text-align:left;font-weight:400}td{text-align:right;font-variant-numeric:tabular-nums}tr.oggi>*{color:var(--a);font-weight:600}
+.nota{color:var(--tenue);font-size:15px;margin-top:12px}
+footer{background:var(--scuro2);color:var(--tenue);font-size:15px}footer .dentro{padding-block:38px;display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center}footer .logo{color:var(--c)}footer nav{margin-left:auto;display:flex;gap:8px 24px}footer nav>*{background:none;border:0;padding:12px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}footer nav>*:hover{color:var(--a)}
+#barra{display:none}
+@media(max-width:860px){footer .dentro{padding-bottom:calc(112px + env(safe-area-inset-bottom))}footer nav{margin:0;width:100%}
+#barra{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--p);border-top:1px solid #ffffff2b;transition:transform .2s,visibility .2s}#barra.via{transform:translateY(110%);visibility:hidden}#barra .btn{min-height:50px;padding-inline:8px}}
+dialog{border:0;border-radius:8px;padding:28px;max-width:500px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--c);color:var(--ink)}dialog::backdrop{background:#0d0906d9}dialog h2{font-size:30px!important;margin-bottom:14px}dialog p{margin-bottom:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 "Public Sans",sans-serif;background:#fff;padding:16px;border-radius:6px;margin:0 0 18px;user-select:all}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{header,#barra,#prenota,#hero img,#birre>img,#avviso{display:none!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a id="salta" href="#menu">Vai al menu</a>
+<aside id="avviso" aria-label="Avviso"><p>Proposta dimostrativa, non è il sito ufficiale. Menu, orari e foto da confermare con il locale.</p></aside>
+<header><div><a class="logo" href="#hero">LocandAlternativa</a><button id="apri" class="btn" type="button" aria-expanded="false" aria-controls="voci">Menu</button><nav id="voci" aria-label="Principale"><a href="#menu">Cosa si mangia</a><a href="#birre">Birre</a><a href="#locale">Il locale</a><a href="#dove">Orari e indirizzo</a><a class="btn pieno" href="#prenota">Prenota</a></nav></div></header>
+<main>
+<section id="hero"><picture><source media="(max-width:600px)" srcset="img/hamburger-telefono.webp"><img src="img/hamburger.webp" alt="" width="1200" height="675" fetchpriority="high"></picture>
+<div class="testo"><h1>La locanda <em>alternativa</em> alla solita serata</h1><p>Hamburger, carne alla griglia, taglieri da dividere e birre artigianali. In campagna, tra Milano e Lodi.</p><div class="azioni"><a class="btn pieno" href="#prenota">Prenota un tavolo</a><a class="btn" href="#menu">Guarda il menu</a></div></div></section>
+<section id="fatti" aria-label="In breve"><div><div><b data-stato>Orari</b><a href="#dove">Tutti gli orari</a></div><div><b>Via Lodi 17</b><a href="https://www.google.com/maps/search/?api=1&amp;query=LocandAlternativa+Via+Lodi+17+Zelo+Buon+Persico" target="_blank" rel="noopener">Come arrivare</a></div><div><b>4,5 su 5</b><a href="#recensioni">1.487 recensioni Google</a></div></div></section>
+<section id="menu" class="chiara"><div class="dentro"><div class="capo"><h2>Il menu</h2><p>Ogni sera ci sono anche proposte e birre fuori menù: chiedi in sala.</p></div><div class="colonne"><div><article><h3>Hamburger e panini</h3><ul><li class=""><div><b>Hamburger</b><span>Il motivo per cui si torna</span></div></li><li class=""><div><b>Panini</b><span>Anche con proposte fuori menù</span></div></li><li class=""><div><b>Piadine</b><span>Farcite come vuoi</span></div></li><li class=""><div><b>Patate fritte</b><span>Servite nel secchiello</span></div></li></ul></article><article><img src="img/tagliere.webp" alt="" width="1200" height="800" loading="lazy"><h3>Da dividere</h3><ul><li class=""><div><b>Tagliere di salumi e formaggi</b><span>Abbondante: chiamate rinforzi</span></div></li><li class=""><div><b>Bruschette della casa</b><span>Tra le più amate del locale</span></div></li><li class=""><div><b>Focacce</b></div></li></ul></article></div><div><article><img src="img/griglia.webp" alt="" width="1200" height="800" loading="lazy"><h3>Dalla griglia</h3><ul><li class=""><div><b>Fiorentina</b><span>Da condividere</span></div></li><li class=""><div><b>Filetto di manzo</b><span>Con contorno</span></div></li></ul></article><article><h3>Dolci</h3><ul><li class=""><div><b>Tiramisù Alternativo</b><span>La versione della casa</span></div></li><li class=""><div><b>Cheesecake</b></div></li><li class=""><div><b>Panna cotta</b></div></li></ul></article></div></div><p class="allergie">Allergie o intolleranze? Dillo al personale prima di ordinare.</p></div></section>
+<section id="birre"><img src="img/spine.webp" alt="" width="1600" height="1067" loading="lazy"><div class="dentro"><h2>Birre artigianali, e qualcuna fuori menù</h2><p>Una selezione che ruota, così c&#39;è sempre qualcosa da provare. LocandAlternativa è stata tra i locali del Tipopils Day di Birrificio Italiano nel 2022, 2023 e 2024.</p><ul><li>Birre artigianali</li><li>Selezione a rotazione</li><li>Cocktail</li></ul></div></section>
+<section id="locale" class="ambra"><div class="dentro"><div><h2>Casse di legno, bottiglie e campagna intorno</h2><p>Siamo nella campagna dell&#39;Oasi Ca&#39; Granda, vicino al Parco Ittico Paradiso. Dentro legno e bottiglie ovunque, fuori i tavoli per le sere d&#39;estate.</p></div><ul><li>Tavoli all&#39;aperto</li><li>Parcheggio interno</li><li>Accesso per disabili</li><li>Asporto</li></ul></div></section>
+<section id="recensioni"><div class="dentro"><div class="voto"><strong>4,5</strong><p>su 5, con 1.487 recensioni Google<small>Dato del 23 dicembre 2026</small></p></div><div><h2>Cosa piace a chi ci viene</h2><ul><li>Gli hamburger, con la carne cotta al punto giusto</li><li>Bruschette e taglieri, meglio se in compagnia</li><li>La scelta delle birre, anche fuori menù</li><li>Il personale, giovane e gentile</li></ul><a href="https://www.google.com/maps/search/?api=1&amp;query=LocandAlternativa+Via+Lodi+17+Zelo+Buon+Persico" target="_blank" rel="noopener">Leggi le recensioni su Google</a></div></div></section>
+<section id="prenota" class="chiara"><div class="dentro"><div class="capo"><h2>Prenota un tavolo</h2><p>Scegli giorno e ora: ti prepariamo il messaggio WhatsApp. Il tavolo è confermato quando ti rispondiamo.</p><a class="btn " href="tel:+393347069953"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 2.500 9.500 3l1.300 4.600-2 1.800a13 13 0 0 0 5.800 5.800l1.800-2 4.600 1.300.5 2.900c0 2-1.500 3.600-3.500 3.600C10 21 3 14 3 6c0-2 1.600-3.500 3.600-3.500Z"/></svg>Chiama 334 706 9953</a></div>
+<form id="modulo" novalidate><fieldset><legend>Giorno</legend><div class="scelte" id="gg"></div></fieldset><fieldset><legend>Ora</legend><div class="scelte" id="oo"></div></fieldset>
+<div class="due"><div><label for="pp">Persone</label><div class="passo"><button type="button" data-n="-1" aria-label="Una persona in meno">−</button><input id="pp" type="number" min="1" max="50" value="2" inputmode="numeric"><button type="button" data-n="1" aria-label="Una persona in più">+</button></div></div><div><label for="nn">Nome</label><input id="nn" autocomplete="name" maxlength="60"></div></div>
+<label for="tt">Note <small>(facoltative)</small></label><input id="tt" maxlength="200" placeholder="Allergie, seggiolone, compleanno">
+<p id="errore" role="alert"></p><button class="btn pieno"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm-3.600 5c.3 0 .6 0 .8.500l.8 1.900c.1.300 0 .5-.1.700l-.7.900c.8 1.500 2 2.600 3.600 3.300l1-1.100c.2-.3.400-.3.700-.2l1.900.9c.3.200.5.300.4.700 0 1.300-1.200 2.300-2.400 2.300-3.700 0-8-4.200-8-7.700C6.400 8 7.300 7 8.400 7Z"/></svg>Continua su WhatsApp</button></form></div></section>
+<section id="dove"><div class="dentro"><div><h2>Dove siamo</h2><p class="ind">Via Lodi 17, 26839 Villa Pompeiana, Zelo Buon Persico (LO)</p><div class="azioni"><a class="btn pieno" href="https://www.google.com/maps/search/?api=1&amp;query=LocandAlternativa+Via+Lodi+17+Zelo+Buon+Persico" target="_blank" rel="noopener">Apri in Google Maps</a><a class="btn " href="tel:+393347069953"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 2.500 9.500 3l1.300 4.600-2 1.800a13 13 0 0 0 5.800 5.800l1.800-2 4.600 1.300.5 2.900c0 2-1.500 3.600-3.500 3.600C10 21 3 14 3 6c0-2 1.600-3.500 3.600-3.500Z"/></svg>334 706 9953</a></div></div><div><h2>Orari</h2><table><tbody><tr data-g="1"><th scope="row">Lunedì</th><td>Chiama per conferma</td></tr><tr data-g="2"><th scope="row">Martedì</th><td>20:00 – 01:00</td></tr><tr data-g="3"><th scope="row">Mercoledì</th><td>20:00 – 01:00</td></tr><tr data-g="4"><th scope="row">Giovedì</th><td>20:00 – 01:00</td></tr><tr data-g="5"><th scope="row">Venerdì</th><td>19:30 – 02:00</td></tr><tr data-g="6"><th scope="row">Sabato</th><td>19:30 – 02:00</td></tr><tr data-g="0"><th scope="row">Domenica</th><td>19:30 – 01:00</td></tr></tbody></table><p class="nota" data-chiusure></p><p class="nota">Orari da confermare con il locale.</p></div></div></section>
+</main>
+<footer id="piede"><div class="dentro"><b class="logo">LocandAlternativa</b><p>Ragione sociale e partita IVA del locale</p><nav aria-label="Link utili"><a href="https://www.facebook.com/people/LocandAlternativa/100039732345908/" target="_blank" rel="noopener">Facebook</a><button type="button" data-privacy>Privacy</button></nav></div></footer>
+<nav id="barra" aria-label="Azioni rapide"><a class="btn " href="tel:+393347069953"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 2.500 9.500 3l1.300 4.600-2 1.800a13 13 0 0 0 5.800 5.800l1.800-2 4.600 1.300.5 2.900c0 2-1.500 3.600-3.500 3.600C10 21 3 14 3 6c0-2 1.600-3.500 3.600-3.500Z"/></svg>Chiama</a><a class="btn pieno" href="#prenota">Prenota</a></nav>
+<dialog id="privacy" aria-label="Privacy"><h2>Privacy</h2><p>Questo sito non usa cookie, non traccia le visite e non salva i dati che scrivi nel modulo.</p><p>Il modulo prepara un messaggio che invii tu da WhatsApp: da quel momento valgono anche le regole di WhatsApp. Il locale usa nome, numero e note solo per gestire la prenotazione. Se indichi un'allergia, lo fai per tua scelta.</p><p>Google Maps e i social si aprono solo se tocchi i loro link.</p><p>Titolare del trattamento: da completare con i dati del locale.</p><form method="dialog"><button class="btn pieno">Chiudi</button></form></dialog>
+<dialog id="riepilogo" aria-labelledby="rt"><h2 id="rt"></h2><p id="rp"></p><pre id="rm"></pre><div class="azioni"><a class="btn pieno" id="rc">Chiama</a><button class="btn" type="button" id="rk">Copia il messaggio</button><form method="dialog"><button class="btn">Chiudi</button></form></div></dialog>
+<script id="dati" type="application/json">{"demo":true,"nome":"LocandAlternativa","orari":[["19:30","01:00"],null,["20:00","01:00"],["20:00","01:00"],["20:00","01:00"],["19:30","02:00"],["19:30","02:00"]],"chiusure":[],"noteGiorni":{"1":"Chiama per conferma"},"ultimoTavolo":"22:30","contatti":{"telefono":"334 706 9953","whatsapp":""}}</script>
+<script>
+// Funzioni usate sia dalla vetrina sia dal gestionale
+const GIORNI = ["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const daIso = s => { const [a,m,g] = s.split("-").map(Number); return new Date(a, m-1, g); };
+const piuGiorni = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const orarioDi = (c, d) => c.chiusure.includes(iso(d)) ? null : c.orari[d.getDay()];
+const minuti = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+// true se l'ora cade nell'apertura, anche quando si chiude dopo mezzanotte
+const dentro = (o, t) => { const a=minuti(o[0]), z=minuti(o[1]), x=minuti(t); return z>a ? x>=a&&x<z : x>=a||x<z; };
+
+{
+const $ = i => document.getElementById(i);
+let c = JSON.parse($("dati").textContent);
+// sempre ora italiana, anche se chi guarda è all'estero
+const adesso = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Rome" }));
+const due = n => String(n).padStart(2, "0");
+function stato() {
+  const n = adesso(), t = due(n.getHours()) + ":" + due(n.getMinutes()), x = minuti(t), ieri = orarioDi(c, piuGiorni(n, -1)), o = orarioDi(c, n);
+  if (ieri && minuti(ieri[1]) < minuti(ieri[0]) && x < minuti(ieri[1])) return "Aperto ora, fino alle " + ieri[1];
+  if (o && x < minuti(o[0])) return "Stasera apre alle " + o[0];
+  if (o && dentro(o, t)) return "Aperto ora, fino alle " + o[1];
+  if (!o && c.noteGiorni[n.getDay()] && !c.chiusure.includes(iso(n))) return "Oggi: " + c.noteGiorni[n.getDay()].toLowerCase();
+  for (let i = 1; i < 15; i++) { const d = piuGiorni(n, i), p = orarioDi(c, d); if (p) return (o ? "Ora chiuso" : "Oggi chiuso") + ", riapre " + (i === 1 ? "domani" : GIORNI[d.getDay()].toLowerCase()) + " alle " + p[0]; }
+  return "Chiuso per ferie";
+}
+function aggiorna() {
+  document.querySelectorAll("[data-stato]").forEach(e => e.textContent = stato());
+  const g = adesso().getDay(); document.querySelectorAll("tr[data-g]").forEach(e => e.classList.toggle("oggi", +e.dataset.g === g));
+  const oggi = iso(adesso()), f = c.chiusure.filter(d => d >= oggi).sort().map(d => daIso(d).toLocaleDateString("it-IT", { day: "numeric", month: "long" }));
+  document.querySelectorAll("[data-chiusure]").forEach(e => { e.textContent = f.length ? "Chiusure straordinarie: " + f.join(", ") + "." : ""; e.hidden = !f.length; });
+}
+// orari proposti ogni mezz'ora, dall'apertura all'ultimo tavolo
+function orari(giorno) {
+  const o = orarioDi(c, daIso(giorno)), n = adesso(); if (!o) return [];
+  let fine = minuti(c.ultimoTavolo || "22:30"); const a = minuti(o[0]), z = minuti(o[1]) > a ? minuti(o[1]) : 1440; fine = Math.min(fine < a ? z : fine, z - 30);
+  const r = []; for (let m = a; m <= fine; m += 30) if (giorno !== iso(n) || m > n.getHours() * 60 + n.getMinutes() + 15) r.push(due(m / 60 | 0) + ":" + due(m % 60)); return r;
+}
+const scelta = (n, v, h, on) => `<label><input type="radio" name="${n}" value="${v}" ${on ? "checked" : ""}><span>${h}</span></label>`;
+const preso = n => (document.querySelector(`[name=${n}]:checked`) || {}).value;
+function disegnaOre() { const v = preso("ora"), l = orari(preso("giorno") || ""); $("oo").innerHTML = l.map(o => scelta("ora", o, o, o === v)).join("") || "Nessun orario disponibile."; }
+function disegnaGiorni() {
+  if (!$("gg")) return; const g = []; for (let i = 0; g.length < 21 && i < 60; i++) { const d = iso(piuGiorni(adesso(), i)); if (orari(d).length) g.push([d, i]); }
+  $("gg").innerHTML = g.map(([d, i], n) => { const x = daIso(d); return scelta("giorno", d, `<small>${i === 0 ? "Oggi" : i === 1 ? "Domani" : x.toLocaleDateString("it-IT", { weekday: "short" })}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString("it-IT", { month: "short" })}</small>`, !n); }).join("") || "Nessun giorno disponibile."; disegnaOre();
+}
+const tel = () => c.contatti.telefono;
+function mostra(titolo, testo, msg) { $("rt").textContent = titolo; $("rp").textContent = testo; $("rm").textContent = msg; $("rk").textContent = "Copia il messaggio"; $("rc").hidden = c.demo || !tel(); if (tel()) { $("rc").href = "tel:" + (/^\+/.test(tel().trim()) ? "" : "+39") + tel().replace(/\D/g, ""); $("rc").textContent = "Chiama " + tel(); } $("riepilogo").showModal(); }
+document.addEventListener("submit", e => {
+  if (e.target.id !== "modulo") return; e.preventDefault();
+  const n = $("nn").value.trim(), g = preso("giorno"), o = preso("ora"), p = Number($("pp").value);
+  const err = !g ? ["Scegli il giorno.", "gg"] : !o ? ["Scegli l'ora.", "oo"] : !(Number.isInteger(p) && p >= 1 && p <= 50) ? ["Indica quante persone siete, da 1 a 50.", "pp"] : !n ? ["Scrivi il nome per la prenotazione.", "nn"] : null;
+  $("errore").textContent = err ? err[0] : ""; if (err) { const x = $(err[1]); (x.matches("input") ? x : x.querySelector("input") || x).focus(); return; }
+  const m = `Ciao! Vorrei prenotare un tavolo.\nNome: ${n}\nData: ${g.split("-").reverse().join("/")}\nOra: ${o}\nPersone: ${p}` + ($("tt").value.trim() ? `\nNote: ${$("tt").value.trim()}` : "");
+  if (c.demo) mostra("Ecco il messaggio", "È una dimostrazione: non parte nulla. Sul sito vero si apre WhatsApp con questo testo già scritto.", m);
+  else if (c.contatti.whatsapp) location.href = "https://wa.me/" + c.contatti.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(m);
+  else mostra("Ultimo passo: chiamaci", "Il tavolo è confermato solo dopo la telefonata. Questi sono i tuoi dati:", m);
+});
+document.addEventListener("change", e => { if (e.target.name === "giorno") disegnaOre(); if (e.target.closest("#modulo")) $("errore").textContent = ""; });
+const menuAperto = v => { document.querySelector("header").classList.toggle("aperto", v); $("apri").setAttribute("aria-expanded", v); $("apri").textContent = v ? "Chiudi" : "Menu"; };
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button,a"), h = document.querySelector("header");
+  if (!b) { if (!e.target.closest("header")) menuAperto(false); return; }
+  if (b.id === "apri") menuAperto(!h.classList.contains("aperto")); else if (b.closest("header nav,.logo")) menuAperto(false);
+  if (b.dataset.n) $("pp").value = Math.min(50, Math.max(1, (parseInt($("pp").value) || 1) + Number(b.dataset.n)));
+  if ("privacy" in b.dataset) $("privacy").showModal();
+  if (b.id === "rk") { try { await navigator.clipboard.writeText($("rm").textContent); b.textContent = "Copiato"; } catch (x) { getSelection().selectAllChildren($("rm")); b.textContent = "Testo selezionato: copialo"; } }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector("header.aperto")) { menuAperto(false); $("apri").focus(); } });
+// la barra in basso si toglie quando il modulo è già sullo schermo
+if ("IntersectionObserver" in window) new IntersectionObserver(l => $("barra").classList.toggle("via", l[0].isIntersecting), { rootMargin: "-25% 0px -25% 0px" }).observe($("prenota"));
+// solo per l'anteprima dentro il gestionale: cambia le sezioni modificate senza ricaricare
+if (location.href.startsWith("about:srcdoc")) addEventListener("message", e => { if (e.source !== parent || !e.data || !e.data.sezioni) return;
+  for (const [k, h] of Object.entries(e.data.sezioni)) { const x = k === "fatti" ? $("fatti").firstElementChild : $(k); if (x) x.innerHTML = h; }
+  document.querySelectorAll("header .logo").forEach(x => x.textContent = e.data.dati.nome); document.documentElement.style.cssText = e.data.colori; const v = JSON.stringify([c.orari, c.chiusure]); c = e.data.dati; aggiorna(); if (e.data.sezioni.prenota || v !== JSON.stringify([c.orari, c.chiusure])) disegnaGiorni(); });
+aggiorna(); disegnaGiorni(); setInterval(aggiorna, 60000);
+}
+</script>
+</body>
+</html>

@@ -7,41 +7,41 @@
 <title>Gestionale LocandAlternativa</title>
 <style>
 /*FONT*/
-:root{--p:#123f49;--a:#c93620;--c:#f6d98b;--bg:#fff;--pan:#e9efee;--ink:#16292e;--soft:#55666a;--line:#c5d1d1;--ok:#1f6b43;color-scheme:light}
+:root{--p:#15100c;--a:#a9480f;--c:#eba53c;--bg:#fff;--pan:#f3ede4;--ink:#23180e;--soft:#665440;--line:#ddd2c2;--ok:#1f6b43;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:23px;margin:34px 0 12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Oswald",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:23px;margin:34px 0 12px}
 p{margin:0}.soft{color:var(--soft)}b{font-weight:600}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
-button,input,select,textarea{font:16px Barlow,sans-serif;color:inherit}
-input,select,textarea{width:100%;min-height:44px;padding:8px 11px;border:1px solid #7f9194;border-radius:5px;background:#fff}textarea{min-height:88px;resize:vertical}
+button,input,select,textarea{font:16px "Public Sans",sans-serif;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:8px 11px;border:1px solid #94846f;border-radius:5px;background:#fff}textarea{min-height:88px;resize:vertical}
 input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--p);flex:none;margin:0}
 label{display:grid;gap:4px;font-weight:600;font-size:15px}label.riga{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
-button{min-height:44px;padding:8px 15px;border:1px solid #7f9194;border-radius:5px;background:#fff;font-weight:600;cursor:pointer}button:hover{background:var(--pan)}
-button.pri{background:var(--a);border-color:var(--a);color:#fff}button.pri:hover{background:#ad2c19}
+button{min-height:44px;padding:8px 15px;border:1px solid #94846f;border-radius:5px;background:#fff;font-weight:600;cursor:pointer}button:hover{background:var(--pan)}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}button.pri:hover{background:#8c3a0a}
 button.x{padding:0;width:44px;font-size:22px;border-color:transparent;background:transparent;color:var(--soft)}button.x:hover{color:var(--a);background:var(--pan)}
 [hidden]{display:none!important}
 #app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
 #lato{background:var(--p);color:#fff;padding:22px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
-#lato strong{font:400 19px/1.1 "Saira Stencil One",sans-serif;padding:0 10px 20px}
-#lato button{background:transparent;border:0;color:#fff;text-align:left;display:flex;justify-content:space-between;align-items:center}#lato button:hover{background:#ffffff1c}#lato button[aria-current]{background:var(--c);color:#2b2205}
-#lato p{margin-top:auto;font-size:14px;padding:10px;color:#cfe0e0}
+#lato strong{font:500 19px/1.1 "Oswald",sans-serif;padding:0 10px 20px}
+#lato button{background:transparent;border:0;color:#fff;text-align:left;display:flex;justify-content:space-between;align-items:center}#lato button:hover{background:#ffffff1c}#lato button[aria-current]{background:var(--c);color:#1b1209}
+#lato p{margin-top:auto;font-size:14px;padding:10px;color:#cdbda4}
 i.n{font-style:normal;background:var(--a);color:#fff;border-radius:20px;padding:0 8px;font-size:14px}
 main{padding:28px clamp(16px,3vw,40px) 60px}
 .testa{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .az{display:flex;gap:9px;flex-wrap:wrap}
 #giorni{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));gap:7px;overflow-x:auto;padding:3px}
-#giorni button{display:grid;text-align:left;padding:10px 12px;gap:1px;line-height:1.25}#giorni button span{font-weight:400;font-size:14px;color:var(--soft)}#giorni button[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}#giorni button[aria-pressed=true] span{color:#d5e4e4}
-#cap{display:flex;gap:16px 22px;align-items:center;flex-wrap:wrap;background:var(--c);color:#2b2205;padding:16px 20px;margin:18px 0 6px;border-radius:5px}
-#cap strong{font:400 42px/1 "Saira Stencil One",sans-serif}#cap .bar{flex:1 1 160px;height:14px;background:#fff;border-radius:3px;overflow:hidden}#cap .bar div{height:100%;background:var(--p)}#cap .pieno{background:var(--a)!important}
+#giorni button{display:grid;text-align:left;padding:10px 12px;gap:1px;line-height:1.25}#giorni button span{font-weight:400;font-size:14px;color:var(--soft)}#giorni button[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}#giorni button[aria-pressed=true] span{color:#e0d2ba}
+#cap{display:flex;gap:16px 22px;align-items:center;flex-wrap:wrap;background:var(--c);color:#1b1209;padding:16px 20px;margin:18px 0 6px;border-radius:5px}
+#cap strong{font:500 42px/1 "Oswald",sans-serif}#cap .bar{flex:1 1 160px;height:14px;background:#fff;border-radius:3px;overflow:hidden}#cap .bar div{height:100%;background:var(--p)}#cap .pieno{background:var(--a)!important}
 #cap label{display:flex;align-items:center;gap:8px}#cap input{width:78px}
 .pren{display:grid;grid-template-columns:66px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
-.pren time{font:400 22px "Saira Stencil One",sans-serif}.pren small{font-size:15px;color:var(--soft);display:block}.pren select{width:150px;font-weight:600}
+.pren time{font:500 22px "Oswald",sans-serif}.pren small{font-size:15px;color:var(--soft);display:block}.pren select{width:172px;font-weight:600}
 .pren.da select{background:var(--c)}.pren.ok select{background:#d5eadc;color:#12492c}.pren.no{opacity:.62}.pren.no b{text-decoration:line-through}
 .vuoto{padding:38px 20px;text-align:center;background:var(--pan);border-radius:5px}
 .campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:13px}.largo{grid-column:1/-1}
 .piatto{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 96px auto 44px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
-.sez{display:flex;gap:8px;margin-top:30px}.sez input{font:400 21px "Saira Stencil One",sans-serif;border-color:transparent;padding-left:0}.sez input:hover,.sez input:focus{border-color:#7f9194;padding-left:11px}
+.sez{display:flex;gap:8px;margin-top:30px}.sez input{font:500 21px "Oswald",sans-serif;border-color:transparent;padding-left:0}.sez input:hover,.sez input:focus{border-color:#94846f;padding-left:11px}
 .orario{display:grid;grid-template-columns:105px 110px minmax(0,130px) minmax(0,130px);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .ver{display:grid;grid-template-columns:26px minmax(0,1fr);gap:13px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:400;font-size:16px}.ver small{font-size:15px;color:var(--soft)}.ver:has(:checked) b{text-decoration:line-through}
 #prev{display:none}
@@ -54,9 +54,9 @@ main{padding:28px clamp(16px,3vw,40px) 60px}
 .pren{grid-template-columns:58px minmax(0,1fr) 44px;gap:6px 10px}.pren select{grid-column:2;grid-row:2;width:100%}.pren .x{grid-column:3;grid-row:1}
 .piatto,.conprev .piatto{grid-template-columns:minmax(0,1fr) 96px 44px;padding:12px 0}.piatto .n{grid-column:1/-1}.piatto .d{grid-column:1/-1;grid-row:2}.piatto .riga{grid-column:1;grid-row:3}
 .orario{grid-template-columns:90px 1fr;padding:12px 0}#toast{left:14px;right:14px}}
-dialog{border:0;border-radius:8px;padding:24px;width:min(560px,calc(100% - 28px));color:var(--ink);background:#fff}dialog::backdrop{background:#0b2329bb}dialog h2{margin:0 0 16px}
+dialog{border:0;border-radius:8px;padding:24px;width:min(560px,calc(100% - 28px));color:var(--ink);background:#fff}dialog::backdrop{background:#0d0906bb}dialog h2{margin:0 0 16px}
 .err{color:#a3240f;font-weight:600;min-height:1.4em;margin-top:10px}
-#toast{position:fixed;z-index:10;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:#fff;padding:9px 10px 9px 18px;border-radius:6px;display:flex;gap:14px;align-items:center}#toast button{background:var(--c);color:#2b2205;border:0}
+#toast{position:fixed;z-index:10;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:#fff;padding:9px 10px 9px 18px;border-radius:6px;display:flex;gap:14px;align-items:center}#toast button{background:var(--c);color:#1b1209;border:0}
 @media(max-width:760px){#toast{translate:0 0;justify-content:space-between}}
 </style>
 </head>
@@ -75,12 +75,12 @@ dialog{border:0;border-radius:8px;padding:24px;width:min(560px,calc(100% - 28px)
 <div id="toast" role="status" hidden><span></span><button data-a="annulla">Annulla</button></div>
 <script>
 /*COMUNE*/
-/*PUBBLICA*/
+/*SITO*/
 /*CONFIG-INIZIO*/const CONFIG = {};/*CONFIG-FINE*/
 const LOCALE = false; // true = versione per il titolare, senza la parte tecnica
-const VETRINA = "";/*VETRINA*/
+const VETRINA = "", FOTO = {};/*VETRINA*/
 {
-const $ = i => document.getElementById(i), K = "gestionale-locandalternativa-1" + (LOCALE ? "-locale" : ""), oggi = () => piuGiorni(new Date(),0);
+const $ = i => document.getElementById(i), K = "gestionale-locandalternativa-2" + (LOCALE ? "-locale" : ""), oggi = () => piuGiorni(new Date(),0);
 const STATI = { da:"Da confermare", ok:"Confermata", qui:"Arrivati", no:"Annullata" };
 const copia = o => JSON.parse(JSON.stringify(o));
 function esempio(){
@@ -90,14 +90,15 @@ function esempio(){
   return r.map((x,i)=>({id:"e"+i,data:g[x[0]],ora:x[1],nome:x[2],persone:x[3],stato:x[4],note:x[5],tel:""}));
 }
 const nuovo = () => ({ cfg: copia(CONFIG), pren: esempio(), coperti: 60 });
-const valido = s => s && s.cfg && Array.isArray(s.cfg.menu) && Array.isArray(s.cfg.orari) && Array.isArray(s.cfg.verifiche) && s.cfg.colori && s.cfg.contatti && s.cfg.posto && s.cfg.recensioni && Array.isArray(s.pren);
+const valido = s => s && s.cfg && Array.isArray(s.cfg.menu) && Array.isArray(s.cfg.orari) && Array.isArray(s.cfg.verifiche) && s.cfg.colori && s.cfg.contatti && s.cfg.posto && s.cfg.recensioni && s.cfg.birre && s.cfg.azienda && Array.isArray(s.pren);
 let S; try { S = JSON.parse(localStorage.getItem(K)); } catch(e) {} if (!valido(S)) S = nuovo();
 let vista = "prenotazioni", giorno = iso(oggi()), prima = null, tm, salvato = true;
 if (!S.pren.some(p=>p.data===giorno)) { const f = S.pren.map(p=>p.data).filter(d=>d>=giorno).sort()[0]; if (f && daIso(f)<piuGiorni(oggi(),7)) giorno = f; }
 function salva(){ try { localStorage.setItem(K, JSON.stringify(S)); salvato = true; } catch(e) { if (salvato) toast("Questo browser non salva i dati: scarica una copia dei dati."); salvato = false; }
   $("nP").textContent = S.pren.filter(p=>p.stato==="da"&&p.data>=iso(oggi())).length; $("nV").textContent = S.cfg.verifiche.filter(v=>!v.fatto).length;
   document.querySelectorAll("#lato i").forEach(e=>e.hidden = e.textContent==="0"); anteprima(); }
-function anteprima(){ const w=$("fr").contentWindow; if (w) w.postMessage(copia(S.cfg),"*"); }
+let inviato={}, ta;
+function anteprima(){ clearTimeout(ta); ta=setTimeout(()=>{ const w=$("fr").contentWindow, tutte=sezioni(S.cfg,FOTO), nuove={}; for (const k in tutte) if (inviato[k]!==tutte[k]) nuove[k]=tutte[k]; inviato=tutte; if (w) w.postMessage({sezioni:nuove,colori:coloriCss(S.cfg),dati:datiPagina(S.cfg)},"*"); },150); }
 function toast(t, ann){ $("toast").firstElementChild.textContent=t; $("toast").lastElementChild.hidden=!ann; $("toast").hidden=false; clearTimeout(tm); tm=setTimeout(()=>$("toast").hidden=true, 6000); }
 function cambia(t, f){ prima=copia(S); f(); salva(); mostra(); toast(t,true); }
 const bPrev = '<button id="apriPrev" data-a="vediPrev">Vedi anteprima</button>';
@@ -113,20 +114,21 @@ prenotazioni(){
 <p class="soft">${nomeG(giorno)}: ${o?"aperto "+o.join("–"):"chiuso"}. ${n>S.coperti?"<b>Hai superato i posti disponibili.</b> ":""}Il numero di posti è un esempio, metti quello vero.</p>
 <h2>Tavoli della serata</h2>${l.length?l.map(p=>`<div class="pren ${p.stato}"><time>${esc(p.ora)}</time><div><b>${esc(p.nome)}</b>, ${p.persone} ${p.persone===1?"persona":"persone"}<small>${esc([p.tel,p.note].filter(Boolean).join(" · "))}</small></div><select data-p="${esc(p.id)}" aria-label="Stato di ${esc(p.nome)}">${Object.entries(STATI).map(([k,v])=>`<option value="${k}" ${k===p.stato?"selected":""}>${v}</option>`).join("")}</select><button class="x" data-dp="${esc(p.id)}" aria-label="Elimina ${esc(p.nome)}">×</button></div>`).join(""):`<div class="vuoto"><b>Nessuna prenotazione per questo giorno</b><p class="soft">Aggiungila a mano o incolla il messaggio WhatsApp.</p></div>`}`; },
 menu(){
-  return `<div class="testa"><h1>Menu</h1><div class="az">${bPrev}<button class="pri" data-a="nuovaS">Nuova sezione</button></div></div><p class="soft">Quello che scrivi appare subito nell'anteprima. Prezzo vuoto: sul sito si vede un trattino.</p>
+  return `<div class="testa"><h1>Menu</h1><div class="az">${bPrev}<button class="pri" data-a="nuovaS">Nuova sezione</button></div></div><p class="soft">Quello che scrivi appare subito nell'anteprima. Se il prezzo è vuoto, sul sito non compare.</p>
 ${S.cfg.menu.map((m,i)=>`<div class="sez"><input data-c="menu.${i}.sezione" value="${esc(m.sezione)}" aria-label="Nome sezione"><button class="x" data-ds="${i}" aria-label="Elimina sezione ${esc(m.sezione)}">×</button></div>
 ${m.voci.map((v,j)=>`<div class="piatto"><input class="n" data-c="menu.${i}.voci.${j}.nome" value="${esc(v.nome)}" aria-label="Piatto"><input class="d" data-c="menu.${i}.voci.${j}.descrizione" value="${esc(v.descrizione)}" placeholder="Descrizione" aria-label="Descrizione"><input data-c="menu.${i}.voci.${j}.prezzo" data-k="prezzo" inputmode="decimal" value="${v.prezzo==null?"":v.prezzo.toFixed(2).replace(".",",")}" placeholder="€" aria-label="Prezzo in euro"><label class="riga"><input type="checkbox" data-c="menu.${i}.voci.${j}.disponibile" ${v.disponibile?"checked":""}>C'è</label><button class="x" data-dv="${i}.${j}" aria-label="Elimina ${esc(v.nome)}">×</button></div>`).join("")}<button data-nv="${i}" style="margin-top:10px">Aggiungi piatto</button>`).join("")}
 <h2>Nota sopra il menu</h2><textarea data-c="menuNota" aria-label="Nota menu">${esc(S.cfg.menuNota)}</textarea>`; },
 orari(){
-  return `<div class="testa"><h1>Orari</h1><div class="az">${bPrev}</div></div>${[1,2,3,4,5,6,0].map(g=>{const o=S.cfg.orari[g]; return `<div class="orario"><b>${GIORNI[g]}</b><label class="riga"><input type="checkbox" data-ap="${g}" ${o?"checked":""}>${o?"Aperto":"Chiuso"}</label>${o?`<input type="time" data-o="${g}.0" value="${o[0]}" aria-label="${GIORNI[g]}, apertura"><input type="time" data-o="${g}.1" value="${o[1]}" aria-label="${GIORNI[g]}, chiusura">`:""}</div>`}).join("")}
+  return `<div class="testa"><h1>Orari</h1><div class="az">${bPrev}</div></div>${[1,2,3,4,5,6,0].map(g=>{const o=S.cfg.orari[g]; return `<div class="orario"><b>${GIORNI[g]}</b><label class="riga"><input type="checkbox" data-ap="${g}" ${o?"checked":""}>${o?"Aperto":esc((S.cfg.noteGiorni||{})[g]?"Da confermare":"Chiuso")}</label>${o?`<input type="time" data-o="${g}.0" value="${o[0]}" aria-label="${GIORNI[g]}, apertura"><input type="time" data-o="${g}.1" value="${o[1]}" aria-label="${GIORNI[g]}, chiusura">`:""}</div>`}).join("")}
 <label class="riga" style="margin-top:14px"><input type="checkbox" data-c="orariDaConfermare" ${S.cfg.orariDaConfermare?"checked":""}>Mostra sul sito che gli orari sono da confermare</label>
 <h2>Chiusure straordinarie</h2><p class="soft">Ferie e festivi: il sito lo mostra e blocca le richieste per quel giorno.</p><div class="az" style="margin:12px 0"><input type="date" id="chData" aria-label="Giorno di chiusura" style="width:180px"><button data-a="nuovaC">Aggiungi chiusura</button></div>${S.cfg.chiusure.slice().sort().map(d=>`<div class="orario" style="grid-template-columns:1fr 44px"><span>${nomeG(d)}</span><button class="x" data-dc="${esc(d)}" aria-label="Togli ${esc(d)}">×</button></div>`).join("")}`; },
 sito(){
   const f=(k,t,a="")=>`<label ${a}>${t}<input data-c="${k}" value="${esc(k.split(".").reduce((o,x)=>o[x],S.cfg))}"></label>`, col=(k,t)=>`<label>${t}<input type="color" data-c="colori.${k}" value="${esc(S.cfg.colori[k])}" style="padding:4px"></label>`;
   const L='class="largo"';
   return `<div class="testa"><h1>Sito</h1><div class="az">${bPrev}<button class="pri" data-a="scaricaSito">Scarica il sito</button></div></div><p class="soft">Il file scaricato è il sito completo, pronto da caricare online.</p>
-<h2>Testi</h2><div class="campi">${f("nome","Nome")}${f("tipo","Tipo di locale")}${f("luogo","Luogo",L)}${f("frase","Frase di apertura",L)}${f("posto.titolo","Titolo del locale",L)}<label class="largo">Descrizione del locale<textarea data-c="posto.testo">${esc(S.cfg.posto.testo)}</textarea></label><label class="largo">Servizi, separati da virgola<input data-c="posto.servizi" data-k="lista" value="${esc(S.cfg.posto.servizi.join(", "))}"></label></div>
-<h2>Contatti</h2><div class="campi">${f("contatti.whatsapp","WhatsApp, con prefisso 39")}${f("contatti.telefono","Telefono")}${f("contatti.indirizzo","Indirizzo",L)}${f("contatti.mappa","Link Google Maps",L)}${f("contatti.facebook","Link Facebook")}${f("contatti.instagram","Link Instagram")}</div>
+<h2>Testi</h2><div class="campi">${f("nome","Nome")}${f("tipo","Tipo di locale")}${f("luogo","Luogo",L)}${f("titolo","Titolo grande (tra asterischi la parola in colore)",L)}${f("frase","Frase di apertura",L)}${f("posto.titolo","Titolo del locale",L)}<label class="largo">Descrizione del locale<textarea data-c="posto.testo">${esc(S.cfg.posto.testo)}</textarea></label><label class="largo">Servizi, separati da virgola<input data-c="posto.servizi" data-k="lista" value="${esc(S.cfg.posto.servizi.join(", "))}"></label>${f("birre.titolo","Titolo birre",L)}<label class="largo">Testo birre<textarea data-c="birre.testo">${esc(S.cfg.birre.testo)}</textarea></label><label class="largo">Voci birre, separate da virgola<input data-c="birre.punti" data-k="lista" value="${esc(S.cfg.birre.punti.join(", "))}"></label></div>
+<h2>Contatti</h2><div class="campi">${f("contatti.whatsapp","WhatsApp, con prefisso 39")}${f("contatti.telefono","Telefono")}${f("contatti.indirizzo","Indirizzo",L)}${f("contatti.mappa","Link Google Maps",L)}${f("contatti.facebook","Link Facebook")}${f("contatti.instagram","Link Instagram")}${f("dominio","Indirizzo del sito, con https://",L)}</div>
+<h2>Dati aziendali</h2><p class="soft">Obbligatori sul sito pubblicato.</p><div class="campi" style="margin-top:12px">${f("azienda.ragione","Ragione sociale")}${f("azienda.piva","Partita IVA")}${f("azienda.email","Email")}</div>
 <h2>Foto e colori</h2><div class="campi">${col("principale","Principale")}${col("accento","Pulsanti")}${col("chiaro","Evidenza")}<label class="largo">Foto di apertura<input type="file" id="foto" accept="image/*" style="padding-top:9px"></label></div>${S.cfg.fotoHero?`<button data-a="viaFoto" style="margin-top:10px">Togli la foto</button>`:""}
 <h2>Recensioni</h2><div class="campi">${f("recensioni.media","Media").replace("data-c",'data-k="num" data-c')}${f("recensioni.numero","Numero").replace("data-c",'data-k="num" data-c')}${f("recensioni.data","Rilevate il")}</div>
 <h2>Pubblicazione</h2><label class="riga"><input type="checkbox" id="demo" ${S.cfg.demo?"checked":""}>Bozza dimostrativa: avviso in alto, pulsanti finti, nascosta a Google</label><p class="err" id="demoErr" role="alert"></p>
@@ -145,7 +147,7 @@ const A = { nuovaP: apriP, chiudiP(){ $("dP").close(); }, annulla(){ if (prima) 
   nuovaS(){ S.cfg.menu.push({sezione:"Nuova sezione",voci:[]}); salva(); mostra(); $("main").querySelector(`[data-c="menu.${S.cfg.menu.length-1}.sezione"]`).select(); },
   nuovaC(){ const d=$("chData").value; if (d && !S.cfg.chiusure.includes(d)) { S.cfg.chiusure.push(d); salva(); mostra(); } },
   vediPrev(){ $("app").classList.add("vedi"); }, chiudiPrev(){ $("app").classList.remove("vedi"); }, viaFoto(){ cambia("Foto tolta",()=>S.cfg.fotoHero=""); },
-  scaricaSito(){ scarica("index.html",creaSito(VETRINA,S.cfg),"text/html"); toast(S.cfg.demo?"Scaricato come bozza dimostrativa.":"Sito scaricato."); },
+  scaricaSito(){ scarica("index.html",creaSito(VETRINA,S.cfg,FOTO),"text/html"); toast(S.cfg.demo?"Scaricato come bozza dimostrativa.":"Sito scaricato."); },
   modifiche(){ const c=copia(S.cfg); delete c.verifiche; scarica("modifiche-sito.json",JSON.stringify({modifiche:c},null,1),"application/json"); toast("Modifiche scaricate: manda il file ad Andrea e Tommaso."); },
   esporta(){ scarica("dati-gestionale.json",JSON.stringify(S,null,1),"application/json"); }, importa(){ $("imp").click(); }, azzera(){ cambia("Dati riportati all'esempio",()=>S=nuovo()); } };
 document.addEventListener("click", e=>{ const b=e.target.closest("button"); if (!b) return; const d=b.dataset;
@@ -161,15 +163,15 @@ $("main").addEventListener("input", e=>{ const t=e.target, k=t.dataset.c; if (!k
   scrivi(k,v); salva(); if (k.startsWith("verifiche")) mostra(); });
 $("main").addEventListener("change", async e=>{ const t=e.target, d=t.dataset;
   if (d.p) { S.pren.find(p=>p.id===d.p).stato=t.value; salva(); mostra(); }
-  else if (d.ap) { S.cfg.orari[d.ap]=t.checked?["19:30","01:00"]:null; salva(); mostra(); }
+  else if (d.ap) { S.cfg.orari[d.ap]=t.checked?["19:30","01:00"]:null; if (S.cfg.noteGiorni) delete S.cfg.noteGiorni[d.ap]; salva(); mostra(); }
   else if (d.o) { const [g,i]=d.o.split("."); if (t.value) S.cfg.orari[g][i]=t.value; else t.value=S.cfg.orari[g][i]; salva(); }
   else if (t.id==="coperti") { S.coperti=Math.max(1,+t.value||1); salva(); mostra(); }
   else if (t.id==="vai" && t.value) { giorno=t.value; mostra(); }
-  else if (t.id==="demo") { if (!t.checked && (!S.cfg.contatti.whatsapp.trim() || S.cfg.verifiche.some(v=>!v.fatto))) { t.checked=true; $("demoErr").textContent="Prima inserisci il numero WhatsApp e completa la lista Da verificare."; return; } S.cfg.demo=t.checked; $("demoErr").textContent=""; salva(); }
+  else if (t.id==="demo") { if (!t.checked && (!S.cfg.contatti.telefono.trim() || !S.cfg.azienda.ragione.trim() || !S.cfg.azienda.piva.trim() || S.cfg.verifiche.some(v=>!v.fatto))) { t.checked=true; $("demoErr").textContent="Prima servono telefono, ragione sociale e partita IVA, e tutta la lista Da verificare completata."; return; } S.cfg.demo=t.checked; $("demoErr").textContent=""; salva(); }
   else if (t.id==="foto" && t.files[0]) { try { const b=await createImageBitmap(t.files[0]), q=Math.min(1,1600/Math.max(b.width,b.height)), c=document.createElement("canvas"); c.width=b.width*q; c.height=b.height*q; c.getContext("2d").drawImage(b,0,0,c.width,c.height); cambia("Foto inserita",()=>S.cfg.fotoHero=c.toDataURL("image/jpeg",.8)); } catch(x) { toast("Questa foto non si apre: prova con un file JPG o PNG."); } }
   else if (t.id==="imp" && t.files[0]) { try { let s=JSON.parse(await t.files[0].text());
     // file di modifiche del titolare: cambia solo menu e orari, il resto rimane
-    if (s && s.modifiche) { const m=s.modifiche; s=copia(S); for (const k of ["menu","orari","chiusure"]) { if (!Array.isArray(m[k])) throw 0; s.cfg[k]=m[k]; } s.cfg.menuNota=String(m.menuNota??""); s.cfg.orariDaConfermare=!!m.orariDaConfermare; }
+    if (s && s.modifiche) { const m=s.modifiche; s=copia(S); for (const k of ["menu","orari","chiusure"]) { if (!Array.isArray(m[k])) throw 0; s.cfg[k]=m[k]; } s.cfg.noteGiorni=m.noteGiorni||{}; s.cfg.menuNota=String(m.menuNota??""); s.cfg.orariDaConfermare=!!m.orariDaConfermare; }
     if (!valido(s)) throw 0; cambia("Dati caricati",()=>S=s); } catch(x) { toast("Il file non contiene dati del gestionale."); } } });
 $("pIncolla").addEventListener("input", e=>{ const g=r=>(e.target.value.match(r)||[])[1]?.trim(); const n=g(/Nome:\s*(.+)/i), d=e.target.value.match(/Data:\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i), o=g(/Ora:\s*(\d{1,2}:\d{2})/i), p=g(/Persone:\s*(\d+)/i), t=g(/Note:\s*(.+)/i);
   if (n) $("pNome").value=n; if (d) $("pData").value=d[3]+"-"+d[2].padStart(2,"0")+"-"+d[1].padStart(2,"0"); if (o) $("pOra").value=o.padStart(5,"0"); if (p) $("pPers").value=p; if (t) $("pNote").value=t;
@@ -180,7 +182,7 @@ $("fP").addEventListener("submit", e=>{ e.preventDefault(); const n=$("pNome").v
   if (fuori && $("pErr").dataset.k!==d+o) { $("pErr").dataset.k=d+o; $("pErr").textContent=(a?"A quell'ora il locale è chiuso.":"Quel giorno il locale è chiuso.")+" Premi di nuovo Salva per inserirla lo stesso."; return; }
   $("pErr").dataset.k=""; S.pren.push({id:"p"+Date.now(),data:d,ora:o,nome:n,persone:p,stato:"da",note:$("pNote").value.trim(),tel:$("pTel").value.trim()}); giorno=d; $("dP").close(); salva(); mostra(); toast("Prenotazione salvata"); });
 document.querySelectorAll(LOCALE?"[data-v=sito],[data-v=verifiche]":"[data-v=dati]").forEach(b=>b.hidden=true);
-$("fr").addEventListener("load", anteprima); $("fr").srcdoc = creaSito(VETRINA, S.cfg);
+$("fr").addEventListener("load", ()=>{ inviato={}; anteprima(); }); $("fr").srcdoc = creaSito(VETRINA, S.cfg, FOTO);
 salva(); mostra();
 }
 </script>
