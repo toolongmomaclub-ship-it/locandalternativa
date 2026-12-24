@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gestionale LocandAlternativa</title>
+<style>
+/*FONT*/
+:root{--p:#123f49;--a:#c93620;--c:#f6d98b;--bg:#fff;--pan:#e9efee;--ink:#16292e;--soft:#55666a;--line:#c5d1d1;--ok:#1f6b43;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:34px}h2{font-size:23px;margin:34px 0 12px}
+p{margin:0}.soft{color:var(--soft)}b{font-weight:600}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+button,input,select,textarea{font:16px Barlow,sans-serif;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:8px 11px;border:1px solid #7f9194;border-radius:5px;background:#fff}textarea{min-height:88px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--p);flex:none;margin:0}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}label.riga{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+button{min-height:44px;padding:8px 15px;border:1px solid #7f9194;border-radius:5px;background:#fff;font-weight:600;cursor:pointer}button:hover{background:var(--pan)}
+button.pri{background:var(--a);border-color:var(--a);color:#fff}button.pri:hover{background:#ad2c19}
+button.x{padding:0;width:44px;font-size:22px;border-color:transparent;background:transparent;color:var(--soft)}button.x:hover{color:var(--a);background:var(--pan)}
+[hidden]{display:none!important}
+#app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
+#lato{background:var(--p);color:#fff;padding:22px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+#lato strong{font:400 19px/1.1 "Saira Stencil One",sans-serif;padding:0 10px 20px}
+#lato button{background:transparent;border:0;color:#fff;text-align:left;display:flex;justify-content:space-between;align-items:center}#lato button:hover{background:#ffffff1c}#lato button[aria-current]{background:var(--c);color:#2b2205}
+#lato p{margin-top:auto;font-size:14px;padding:10px;color:#cfe0e0}
+i.n{font-style:normal;background:var(--a);color:#fff;border-radius:20px;padding:0 8px;font-size:14px}
+main{padding:28px clamp(16px,3vw,40px) 60px}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.az{display:flex;gap:9px;flex-wrap:wrap}
+#giorni{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));gap:7px;overflow-x:auto;padding:3px}
+#giorni button{display:grid;text-align:left;padding:10px 12px;gap:1px;line-height:1.25}#giorni button span{font-weight:400;font-size:14px;color:var(--soft)}#giorni button[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}#giorni button[aria-pressed=true] span{color:#d5e4e4}
+#cap{display:flex;gap:16px 22px;align-items:center;flex-wrap:wrap;background:var(--c);color:#2b2205;padding:16px 20px;margin:18px 0 6px;border-radius:5px}
+#cap strong{font:400 42px/1 "Saira Stencil One",sans-serif}#cap .bar{flex:1 1 160px;height:14px;background:#fff;border-radius:3px;overflow:hidden}#cap .bar div{height:100%;background:var(--p)}#cap .pieno{background:var(--a)!important}
+#cap label{display:flex;align-items:center;gap:8px}#cap input{width:78px}
+.pren{display:grid;grid-template-columns:66px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.pren time{font:400 22px "Saira Stencil One",sans-serif}.pren small{font-size:15px;color:var(--soft);display:block}.pren select{width:150px;font-weight:600}
+.pren.da select{background:var(--c)}.pren.ok select{background:#d5eadc;color:#12492c}.pren.no{opacity:.62}.pren.no b{text-decoration:line-through}
+.vuoto{padding:38px 20px;text-align:center;background:var(--pan);border-radius:5px}
+.campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:13px}.largo{grid-column:1/-1}
+.piatto{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 96px auto 44px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.sez{display:flex;gap:8px;margin-top:30px}.sez input{font:400 21px "Saira Stencil One",sans-serif;border-color:transparent;padding-left:0}.sez input:hover,.sez input:focus{border-color:#7f9194;padding-left:11px}
+.orario{display:grid;grid-template-columns:105px 110px minmax(0,130px) minmax(0,130px);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.ver{display:grid;grid-template-columns:26px minmax(0,1fr);gap:13px;padding:15px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:400;font-size:16px}.ver small{font-size:15px;color:var(--soft)}.ver:has(:checked) b{text-decoration:line-through}
+#prev{display:none}
+.conprev #prev{display:block;position:sticky;top:0;height:100vh;background:var(--pan);padding:20px}
+#prev p{font-weight:600;margin-bottom:9px}#prev iframe{width:100%;height:calc(100% - 34px);border:7px solid var(--ink);border-radius:26px;background:#fff}
+@media(min-width:1180px){#app.conprev{grid-template-columns:212px minmax(0,1fr) 410px}#apriPrev{display:none}.conprev .piatto{grid-template-columns:minmax(0,1fr) 88px auto 44px}.conprev .piatto .d{grid-row:2;grid-column:1/-1}}
+@media(max-width:1179px){.conprev #prev{display:none}.conprev.vedi #prev{display:block;position:fixed;inset:0;z-index:8;height:100%;padding-bottom:76px}#chiudiPrev{display:block!important;position:fixed;bottom:16px;left:20px;right:20px;z-index:9}}
+#chiudiPrev{display:none}
+@media(max-width:760px){#app{display:block}#lato{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:8px 10px;z-index:4}#lato strong,#lato p{display:none}#lato button{flex:none;gap:7px}main{padding-top:20px}
+.pren{grid-template-columns:58px minmax(0,1fr) 44px;gap:6px 10px}.pren select{grid-column:2;grid-row:2;width:100%}.pren .x{grid-column:3;grid-row:1}
+.piatto,.conprev .piatto{grid-template-columns:minmax(0,1fr) 96px 44px;padding:12px 0}.piatto .n{grid-column:1/-1}.piatto .d{grid-column:1/-1;grid-row:2}.piatto .riga{grid-column:1;grid-row:3}
+.orario{grid-template-columns:90px 1fr;padding:12px 0}#toast{left:14px;right:14px}}
+dialog{border:0;border-radius:8px;padding:24px;width:min(560px,calc(100% - 28px));color:var(--ink);background:#fff}dialog::backdrop{background:#0b2329bb}dialog h2{margin:0 0 16px}
+.err{color:#a3240f;font-weight:600;min-height:1.4em;margin-top:10px}
+#toast{position:fixed;z-index:10;bottom:20px;left:50%;translate:-50% 0;background:var(--ink);color:#fff;padding:9px 10px 9px 18px;border-radius:6px;display:flex;gap:14px;align-items:center}#toast button{background:var(--c);color:#2b2205;border:0}
+@media(max-width:760px){#toast{translate:0 0;justify-content:space-between}}
+</style>
+</head>
+<body>
+<div id="app">
+<nav id="lato" aria-label="Sezioni"><strong>LocandAlternativa</strong>
+<button data-v="prenotazioni">Prenotazioni <i class="n" id="nP"></i></button><button data-v="menu">Menu</button><button data-v="orari">Orari</button><button data-v="dati">Dati</button><button data-v="sito">Sito</button><button data-v="verifiche">Da verificare <i class="n" id="nV"></i></button>
+<p>Prova con prenotazioni inventate. I dati restano solo in questo browser.</p></nav>
+<main id="main"></main>
+<aside id="prev"><p>Anteprima del sito</p><iframe id="fr" title="Anteprima del sito"></iframe><button id="chiudiPrev" class="pri" data-a="chiudiPrev">Torna alle modifiche</button></aside>
+</div>
+<dialog id="dP" aria-labelledby="hP"><h2 id="hP">Nuova prenotazione</h2><form id="fP" novalidate>
+<details style="margin-bottom:16px"><summary style="cursor:pointer;font-weight:600;padding:8px 0">Incolla il messaggio arrivato su WhatsApp</summary><textarea id="pIncolla" aria-label="Messaggio WhatsApp" placeholder="Incolla qui: i campi sotto si riempiono da soli"></textarea></details>
+<div class="campi"><label>Nome<input id="pNome"></label><label>Telefono<input id="pTel" type="tel"></label><label>Giorno<input id="pData" type="date"></label><label>Ora<input id="pOra" type="time"></label><label>Persone<input id="pPers" type="number" min="1" inputmode="numeric"></label><label class="largo">Note<input id="pNote"></label></div>
+<p class="err" id="pErr" role="alert"></p><div class="az"><button class="pri">Salva prenotazione</button><button type="button" data-a="chiudiP">Annulla</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button data-a="annulla">Annulla</button></div>
+<script>
+/*COMUNE*/
+/*PUBBLICA*/
+/*CONFIG-INIZIO*/const CONFIG = {};/*CONFIG-FINE*/
+const LOCALE = false; // true = versione per il titolare, senza la parte tecnica
+const VETRINA = "";/*VETRINA*/
+{
+const $ = i => document.getElementById(i), K = "gestionale-locandalternativa-1" + (LOCALE ? "-locale" : ""), oggi = () => piuGiorni(new Date(),0);
+const STATI = { da:"Da confermare", ok:"Confermata", qui:"Arrivati", no:"Annullata" };
+const copia = o => JSON.parse(JSON.stringify(o));
+function esempio(){
+  // prenotazioni inventate, messe solo nei giorni di apertura
+  const g=[]; for (let i=0; g.length<3 && i<14; i++) { const d=piuGiorni(oggi(),i); if (orarioDi(CONFIG,d)) g.push(iso(d)); }
+  const r=[[0,"20:30","Giulia (esempio)",4,"ok","Tavolo tranquillo"],[0,"21:00","Marco (esempio)",2,"da",""],[0,"21:15","Compleanno Sara (esempio)",12,"da","Portano loro la torta"],[1,"20:15","Luca (esempio)",6,"ok","Un seggiolone"],[1,"21:30","Elena (esempio)",3,"da",""],[2,"20:45","Paolo (esempio)",5,"ok","Una persona celiaca"]];
+  return r.map((x,i)=>({id:"e"+i,data:g[x[0]],ora:x[1],nome:x[2],persone:x[3],stato:x[4],note:x[5],tel:""}));
+}
+const nuovo = () => ({ cfg: copia(CONFIG), pren: esempio(), coperti: 60 });
+const valido = s => s && s.cfg && Array.isArray(s.cfg.menu) && Array.isArray(s.cfg.orari) && Array.isArray(s.cfg.verifiche) && s.cfg.colori && s.cfg.contatti && s.cfg.posto && s.cfg.recensioni && Array.isArray(s.pren);
+let S; try { S = JSON.parse(localStorage.getItem(K)); } catch(e) {} if (!valido(S)) S = nuovo();
+let vista = "prenotazioni", giorno = iso(oggi()), prima = null, tm, salvato = true;
+if (!S.pren.some(p=>p.data===giorno)) { const f = S.pren.map(p=>p.data).filter(d=>d>=giorno).sort()[0]; if (f && daIso(f)<piuGiorni(oggi(),7)) giorno = f; }
+function salva(){ try { localStorage.setItem(K, JSON.stringify(S)); salvato = true; } catch(e) { if (salvato) toast("Questo browser non salva i dati: scarica una copia dei dati."); salvato = false; }
+  $("nP").textContent = S.pren.filter(p=>p.stato==="da"&&p.data>=iso(oggi())).length; $("nV").textContent = S.cfg.verifiche.filter(v=>!v.fatto).length;
+  document.querySelectorAll("#lato i").forEach(e=>e.hidden = e.textContent==="0"); anteprima(); }
+function anteprima(){ const w=$("fr").contentWindow; if (w) w.postMessage(copia(S.cfg),"*"); }
+function toast(t, ann){ $("toast").firstElementChild.textContent=t; $("toast").lastElementChild.hidden=!ann; $("toast").hidden=false; clearTimeout(tm); tm=setTimeout(()=>$("toast").hidden=true, 6000); }
+function cambia(t, f){ prima=copia(S); f(); salva(); mostra(); toast(t,true); }
+const bPrev = '<button id="apriPrev" data-a="vediPrev">Vedi anteprima</button>';
+const nomeG = d => daIso(d).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+const V = {
+prenotazioni(){
+  const att = d => S.pren.filter(p=>p.data===d&&p.stato!=="no").reduce((a,p)=>a+p.persone,0);
+  const gg = [...Array(7)].map((_,i)=>iso(piuGiorni(oggi(),i))); if (!gg.includes(giorno)) gg[6]=giorno;
+  const l = S.pren.filter(p=>p.data===giorno).sort((a,b)=>(minuti(a.ora)+1080)%1440-(minuti(b.ora)+1080)%1440), n=att(giorno), o=orarioDi(S.cfg,daIso(giorno));
+  return `<div class="testa"><h1>Prenotazioni</h1><div class="az"><label class="riga">Vai al giorno <input type="date" id="vai" value="${giorno}" style="width:160px"></label><button class="pri" data-a="nuovaP">Nuova prenotazione</button></div></div>
+<div id="giorni">${gg.map(d=>`<button data-g="${d}" aria-pressed="${d===giorno}"><b>${esc(daIso(d).toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}))}</b><span>${orarioDi(S.cfg,daIso(d))?att(d)+" persone":"Chiuso"}</span></button>`).join("")}</div>
+<div id="cap"><div><strong>${n}</strong> persone attese</div><div class="bar"><div class="${n>S.coperti?"pieno":""}" style="width:${Math.min(100,n/S.coperti*100)}%"></div></div><label>su posti <input id="coperti" type="number" min="1" value="${S.coperti}"></label></div>
+<p class="soft">${nomeG(giorno)}: ${o?"aperto "+o.join("–"):"chiuso"}. ${n>S.coperti?"<b>Hai superato i posti disponibili.</b> ":""}Il numero di posti è un esempio, metti quello vero.</p>
+<h2>Tavoli della serata</h2>${l.length?l.map(p=>`<div class="pren ${p.stato}"><time>${esc(p.ora)}</time><div><b>${esc(p.nome)}</b>, ${p.persone} ${p.persone===1?"persona":"persone"}<small>${esc([p.tel,p.note].filter(Boolean).join(" · "))}</small></div><select data-p="${esc(p.id)}" aria-label="Stato di ${esc(p.nome)}">${Object.entries(STATI).map(([k,v])=>`<option value="${k}" ${k===p.stato?"selected":""}>${v}</option>`).join("")}</select><button class="x" data-dp="${esc(p.id)}" aria-label="Elimina ${esc(p.nome)}">×</button></div>`).join(""):`<div class="vuoto"><b>Nessuna prenotazione per questo giorno</b><p class="soft">Aggiungila a mano o incolla il messaggio WhatsApp.</p></div>`}`; },
+menu(){
+  return `<div class="testa"><h1>Menu</h1><div class="az">${bPrev}<button class="pri" data-a="nuovaS">Nuova sezione</button></div></div><p class="soft">Quello che scrivi appare subito nell'anteprima. Prezzo vuoto: sul sito si vede un trattino.</p>
+${S.cfg.menu.map((m,i)=>`<div class="sez"><input data-c="menu.${i}.sezione" value="${esc(m.sezione)}" aria-label="Nome sezione"><button class="x" data-ds="${i}" aria-label="Elimina sezione ${esc(m.sezione)}">×</button></div>
+${m.voci.map((v,j)=>`<div class="piatto"><input class="n" data-c="menu.${i}.voci.${j}.nome" value="${esc(v.nome)}" aria-label="Piatto"><input class="d" data-c="menu.${i}.voci.${j}.descrizione" value="${esc(v.descrizione)}" placeholder="Descrizione" aria-label="Descrizione"><input data-c="menu.${i}.voci.${j}.prezzo" data-k="prezzo" inputmode="decimal" value="${v.prezzo==null?"":v.prezzo.toFixed(2).replace(".",",")}" placeholder="€" aria-label="Prezzo in euro"><label class="riga"><input type="checkbox" data-c="menu.${i}.voci.${j}.disponibile" ${v.disponibile?"checked":""}>C'è</label><button class="x" data-dv="${i}.${j}" aria-label="Elimina ${esc(v.nome)}">×</button></div>`).join("")}<button data-nv="${i}" style="margin-top:10px">Aggiungi piatto</button>`).join("")}
+<h2>Nota sopra il menu</h2><textarea data-c="menuNota" aria-label="Nota menu">${esc(S.cfg.menuNota)}</textarea>`; },
+orari(){
+  return `<div class="testa"><h1>Orari</h1><div class="az">${bPrev}</div></div>${[1,2,3,4,5,6,0].map(g=>{const o=S.cfg.orari[g]; return `<div class="orario"><b>${GIORNI[g]}</b><label class="riga"><input type="checkbox" data-ap="${g}" ${o?"checked":""}>${o?"Aperto":"Chiuso"}</label>${o?`<input type="time" data-o="${g}.0" value="${o[0]}" aria-label="${GIORNI[g]}, apertura"><input type="time" data-o="${g}.1" value="${o[1]}" aria-label="${GIORNI[g]}, chiusura">`:""}</div>`}).join("")}
+<label class="riga" style="margin-top:14px"><input type="checkbox" data-c="orariDaConfermare" ${S.cfg.orariDaConfermare?"checked":""}>Mostra sul sito che gli orari sono da confermare</label>
+<h2>Chiusure straordinarie</h2><p class="soft">Ferie e festivi: il sito lo mostra e blocca le richieste per quel giorno.</p><div class="az" style="margin:12px 0"><input type="date" id="chData" aria-label="Giorno di chiusura" style="width:180px"><button data-a="nuovaC">Aggiungi chiusura</button></div>${S.cfg.chiusure.slice().sort().map(d=>`<div class="orario" style="grid-template-columns:1fr 44px"><span>${nomeG(d)}</span><button class="x" data-dc="${esc(d)}" aria-label="Togli ${esc(d)}">×</button></div>`).join("")}`; },
+sito(){
+  const f=(k,t,a="")=>`<label ${a}>${t}<input data-c="${k}" value="${esc(k.split(".").reduce((o,x)=>o[x],S.cfg))}"></label>`, col=(k,t)=>`<label>${t}<input type="color" data-c="colori.${k}" value="${esc(S.cfg.colori[k])}" style="padding:4px"></label>`;
+  const L='class="largo"';
+  return `<div class="testa"><h1>Sito</h1><div class="az">${bPrev}<button class="pri" data-a="scaricaSito">Scarica il sito</button></div></div><p class="soft">Il file scaricato è il sito completo, pronto da caricare online.</p>
+<h2>Testi</h2><div class="campi">${f("nome","Nome")}${f("tipo","Tipo di locale")}${f("luogo","Luogo",L)}${f("frase","Frase di apertura",L)}${f("posto.titolo","Titolo del locale",L)}<label class="largo">Descrizione del locale<textarea data-c="posto.testo">${esc(S.cfg.posto.testo)}</textarea></label><label class="largo">Servizi, separati da virgola<input data-c="posto.servizi" data-k="lista" value="${esc(S.cfg.posto.servizi.join(", "))}"></label></div>
+<h2>Contatti</h2><div class="campi">${f("contatti.whatsapp","WhatsApp, con prefisso 39")}${f("contatti.telefono","Telefono")}${f("contatti.indirizzo","Indirizzo",L)}${f("contatti.mappa","Link Google Maps",L)}${f("contatti.facebook","Link Facebook")}${f("contatti.instagram","Link Instagram")}</div>
+<h2>Foto e colori</h2><div class="campi">${col("principale","Principale")}${col("accento","Pulsanti")}${col("chiaro","Evidenza")}<label class="largo">Foto di apertura<input type="file" id="foto" accept="image/*" style="padding-top:9px"></label></div>${S.cfg.fotoHero?`<button data-a="viaFoto" style="margin-top:10px">Togli la foto</button>`:""}
+<h2>Recensioni</h2><div class="campi">${f("recensioni.media","Media").replace("data-c",'data-k="num" data-c')}${f("recensioni.numero","Numero").replace("data-c",'data-k="num" data-c')}${f("recensioni.data","Rilevate il")}</div>
+<h2>Pubblicazione</h2><label class="riga"><input type="checkbox" id="demo" ${S.cfg.demo?"checked":""}>Bozza dimostrativa: avviso in alto, pulsanti finti, nascosta a Google</label><p class="err" id="demoErr" role="alert"></p>
+<h2>Copia di sicurezza</h2><div class="az"><button data-a="esporta">Scarica i dati</button><button data-a="importa">Carica i dati</button><button data-a="azzera">Ricomincia dall'esempio</button></div><input type="file" id="imp" accept=".json" hidden>`; },
+dati(){
+  return `<div class="testa"><h1>Dati</h1></div><h2>Aggiorna il sito</h2><p>Dopo aver cambiato menu o orari, scarica le modifiche e manda il file ad Andrea e Tommaso: le pubblicano loro. Il file non contiene le prenotazioni.</p><div class="az" style="margin-top:14px"><button class="pri" data-a="modifiche">Scarica le modifiche</button></div>
+<h2>Copia di sicurezza</h2><p>Contiene tutto, anche nomi e telefoni di chi prenota: tienila per te.</p><div class="az" style="margin-top:14px"><button data-a="esporta">Scarica la copia</button><button data-a="importa">Carica una copia</button><button data-a="azzera">Ricomincia dall'esempio</button></div><input type="file" id="imp" accept=".json" hidden>`; },
+verifiche(){
+  const n=S.cfg.verifiche.filter(v=>!v.fatto).length;
+  return `<div class="testa"><h1>Da verificare</h1></div><p class="soft">${n?`${n===1?"Resta 1 dato":"Restano "+n+" dati"} da confermare con il titolare prima di pubblicare.`:"Tutto confermato."} Questa lista non finisce nel sito.</p>${S.cfg.verifiche.map((v,i)=>`<label class="ver"><input type="checkbox" data-c="verifiche.${i}.fatto" ${v.fatto?"checked":""}><span><b>${esc(v.voce)}</b><br>${esc(v.valore)}<br><small>${esc(v.fonte)}</small></span></label>`).join("")}`; } };
+function mostra(){ $("main").innerHTML=V[vista](); document.querySelectorAll("#lato [data-v]").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v===vista)); $("app").classList.toggle("conprev",["menu","orari","sito"].includes(vista)); }
+function scrivi(k,v){ const a=k.split("."), u=a.pop(); a.reduce((o,x)=>o[x],S.cfg)[u]=v; }
+function scarica(nome,testo,tipo){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([testo],{type:tipo})); a.download=nome; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
+function apriP(){ $("fP").reset(); $("pErr").textContent=""; $("pData").value=giorno; const o=orarioDi(S.cfg,daIso(giorno)); $("pOra").value=o?o[0]:"20:30"; $("pPers").value=2; $("dP").showModal(); }
+const A = { nuovaP: apriP, chiudiP(){ $("dP").close(); }, annulla(){ if (prima) { S=prima; prima=null; salva(); mostra(); $("toast").hidden=true; } },
+  nuovaS(){ S.cfg.menu.push({sezione:"Nuova sezione",voci:[]}); salva(); mostra(); $("main").querySelector(`[data-c="menu.${S.cfg.menu.length-1}.sezione"]`).select(); },
+  nuovaC(){ const d=$("chData").value; if (d && !S.cfg.chiusure.includes(d)) { S.cfg.chiusure.push(d); salva(); mostra(); } },
+  vediPrev(){ $("app").classList.add("vedi"); }, chiudiPrev(){ $("app").classList.remove("vedi"); }, viaFoto(){ cambia("Foto tolta",()=>S.cfg.fotoHero=""); },
+  scaricaSito(){ scarica("index.html",creaSito(VETRINA,S.cfg),"text/html"); toast(S.cfg.demo?"Scaricato come bozza dimostrativa.":"Sito scaricato."); },
+  modifiche(){ const c=copia(S.cfg); delete c.verifiche; scarica("modifiche-sito.json",JSON.stringify({modifiche:c},null,1),"application/json"); toast("Modifiche scaricate: manda il file ad Andrea e Tommaso."); },
+  esporta(){ scarica("dati-gestionale.json",JSON.stringify(S,null,1),"application/json"); }, importa(){ $("imp").click(); }, azzera(){ cambia("Dati riportati all'esempio",()=>S=nuovo()); } };
+document.addEventListener("click", e=>{ const b=e.target.closest("button"); if (!b) return; const d=b.dataset;
+  if (d.v) { vista=d.v; mostra(); scrollTo(0,0); } else if (d.g) { giorno=d.g; mostra(); } else if (d.a) A[d.a]();
+  else if (d.dp) cambia("Prenotazione eliminata",()=>S.pren=S.pren.filter(p=>p.id!==d.dp));
+  else if (d.ds) cambia("Sezione eliminata",()=>S.cfg.menu.splice(+d.ds,1));
+  else if (d.dv) { const [i,j]=d.dv.split("."); cambia("Piatto eliminato",()=>S.cfg.menu[i].voci.splice(+j,1)); }
+  else if (d.dc) cambia("Chiusura tolta",()=>S.cfg.chiusure=S.cfg.chiusure.filter(x=>x!==d.dc));
+  else if (d.nv) { const v=S.cfg.menu[d.nv].voci; v.push({nome:"",descrizione:"",prezzo:null,disponibile:true}); salva(); mostra(); $("main").querySelector(`[data-c="menu.${d.nv}.voci.${v.length-1}.nome"]`).focus(); } });
+$("main").addEventListener("input", e=>{ const t=e.target, k=t.dataset.c; if (!k) return; let v=t.type==="checkbox"?t.checked:t.value;
+  if (t.dataset.k==="prezzo"||t.dataset.k==="num") { const n=parseFloat(v.replace(",",".")), ok=/^\d+([.,]\d{1,2})?$/.test(v.trim()); t.setAttribute("aria-invalid",!!v&&!ok); t.style.borderColor=v&&!ok?"var(--a)":""; if (v&&!ok) return; v=v?n:(t.dataset.k==="num"?0:null); }
+  if (t.dataset.k==="lista") v=v.split(",").map(x=>x.trim()).filter(Boolean);
+  scrivi(k,v); salva(); if (k.startsWith("verifiche")) mostra(); });
+$("main").addEventListener("change", async e=>{ const t=e.target, d=t.dataset;
+  if (d.p) { S.pren.find(p=>p.id===d.p).stato=t.value; salva(); mostra(); }
+  else if (d.ap) { S.cfg.orari[d.ap]=t.checked?["19:30","01:00"]:null; salva(); mostra(); }
+  else if (d.o) { const [g,i]=d.o.split("."); if (t.value) S.cfg.orari[g][i]=t.value; else t.value=S.cfg.orari[g][i]; salva(); }
+  else if (t.id==="coperti") { S.coperti=Math.max(1,+t.value||1); salva(); mostra(); }
+  else if (t.id==="vai" && t.value) { giorno=t.value; mostra(); }
+  else if (t.id==="demo") { if (!t.checked && (!S.cfg.contatti.whatsapp.trim() || S.cfg.verifiche.some(v=>!v.fatto))) { t.checked=true; $("demoErr").textContent="Prima inserisci il numero WhatsApp e completa la lista Da verificare."; return; } S.cfg.demo=t.checked; $("demoErr").textContent=""; salva(); }
+  else if (t.id==="foto" && t.files[0]) { try { const b=await createImageBitmap(t.files[0]), q=Math.min(1,1600/Math.max(b.width,b.height)), c=document.createElement("canvas"); c.width=b.width*q; c.height=b.height*q; c.getContext("2d").drawImage(b,0,0,c.width,c.height); cambia("Foto inserita",()=>S.cfg.fotoHero=c.toDataURL("image/jpeg",.8)); } catch(x) { toast("Questa foto non si apre: prova con un file JPG o PNG."); } }
+  else if (t.id==="imp" && t.files[0]) { try { let s=JSON.parse(await t.files[0].text());
+    // file di modifiche del titolare: cambia solo menu e orari, il resto rimane
+    if (s && s.modifiche) { const m=s.modifiche; s=copia(S); for (const k of ["menu","orari","chiusure"]) { if (!Array.isArray(m[k])) throw 0; s.cfg[k]=m[k]; } s.cfg.menuNota=String(m.menuNota??""); s.cfg.orariDaConfermare=!!m.orariDaConfermare; }
+    if (!valido(s)) throw 0; cambia("Dati caricati",()=>S=s); } catch(x) { toast("Il file non contiene dati del gestionale."); } } });
+$("pIncolla").addEventListener("input", e=>{ const g=r=>(e.target.value.match(r)||[])[1]?.trim(); const n=g(/Nome:\s*(.+)/i), d=e.target.value.match(/Data:\s*(\d{1,2})\/(\d{1,2})\/(\d{4})/i), o=g(/Ora:\s*(\d{1,2}:\d{2})/i), p=g(/Persone:\s*(\d+)/i), t=g(/Note:\s*(.+)/i);
+  if (n) $("pNome").value=n; if (d) $("pData").value=d[3]+"-"+d[2].padStart(2,"0")+"-"+d[1].padStart(2,"0"); if (o) $("pOra").value=o.padStart(5,"0"); if (p) $("pPers").value=p; if (t) $("pNote").value=t;
+  $("pErr").textContent = e.target.value.trim() && !(n||d||o||p) ? "Non riconosco questo messaggio: compila i campi a mano." : ""; });
+$("fP").addEventListener("submit", e=>{ e.preventDefault(); const n=$("pNome").value.trim(), d=$("pData").value, o=$("pOra").value, p=parseInt($("pPers").value);
+  if (!n||!d||!o||!(p>0)) { $("pErr").textContent="Servono nome, giorno, ora e numero di persone."; return; }
+  const a=orarioDi(S.cfg,daIso(d)), fuori=!a||!dentro(a,o);
+  if (fuori && $("pErr").dataset.k!==d+o) { $("pErr").dataset.k=d+o; $("pErr").textContent=(a?"A quell'ora il locale è chiuso.":"Quel giorno il locale è chiuso.")+" Premi di nuovo Salva per inserirla lo stesso."; return; }
+  $("pErr").dataset.k=""; S.pren.push({id:"p"+Date.now(),data:d,ora:o,nome:n,persone:p,stato:"da",note:$("pNote").value.trim(),tel:$("pTel").value.trim()}); giorno=d; $("dP").close(); salva(); mostra(); toast("Prenotazione salvata"); });
+document.querySelectorAll(LOCALE?"[data-v=sito],[data-v=verifiche]":"[data-v=dati]").forEach(b=>b.hidden=true);
+$("fr").addEventListener("load", anteprima); $("fr").srcdoc = creaSito(VETRINA, S.cfg);
+salva(); mostra();
+}
+</script>
+</body>
+</html>

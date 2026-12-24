@@ -1,0 +1,6 @@
+*.zip
+node_modules/
+.env*
+# esportazioni del gestionale: possono contenere dati di clienti
+dati-gestionale*.json
+modifiche-sito*.json
