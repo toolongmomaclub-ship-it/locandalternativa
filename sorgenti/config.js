@@ -7,7 +7,7 @@ const CONFIG = {
   tipo: "Ristopub",
   luogo: "Villa Pompeiana, Zelo Buon Persico",
   titolo: "La locanda *alternativa* alla solita serata", // tra asterischi la parola in colore
-  frase: "Hamburger, carne alla griglia, taglieri da dividere e birre artigianali. In campagna, tra Milano e Lodi.",
+  frase: "Hamburger, carne alla griglia, taglieri da dividere e birre artigianali. A Villa Pompeiana, in campagna vicino a Zelo Buon Persico.",
   colori: { principale: "#15100c", accento: "#eba53c", chiaro: "#f6eddd" },
   fotoHero: "", // vuoto = hamburger; oppure un'altra foto
   // descrizioni lette ad alta voce a chi non vede le foto
@@ -18,7 +18,7 @@ const CONFIG = {
   azienda: { ragione: "", piva: "", email: "", conservazione: "" }, // obbligatori sul sito vero. conservazione: es. "30 giorni dopo la visita"
   recensioni: { media: 4.5, numero: 1487, fonte: "Google", data: "23 dicembre 2026",
     temi: ["Gli hamburger, con la carne cotta al punto giusto", "Bruschette e taglieri, meglio se in compagnia", "La scelta delle birre, anche fuori menù", "Il personale, giovane e gentile"] },
-  menuNota: "Ogni sera ci sono anche proposte e birre fuori menù: chiedi in sala.",
+  menuNota: "Ogni sera ci sono anche proposte e birre fuori menù: chiedi in sala. Le foto qui sotto sono illustrative, in attesa di quelle del locale.",
   // foto: "griglia", "tagliere", "hamburger", "spine" oppure niente
   menu: [
     { sezione: "Hamburger e panini", foto: "", voci: [
@@ -39,7 +39,7 @@ const CONFIG = {
       { nome: "Panna cotta", descrizione: "", prezzo: null, disponibile: true } ] } ],
   birre: { titolo: "Birre artigianali, e qualcuna fuori menù", foto: "spine",
     testo: "Una selezione che ruota, così c'è sempre qualcosa da provare. LocandAlternativa è stata tra i locali del Tipopils Day di Birrificio Italiano nel 2022, 2023 e 2024.",
-    punti: ["Birre artigianali", "Selezione a rotazione", "Cocktail"] },
+    punti: ["Selezione a rotazione", "Proposte fuori menù", "Cocktail"] },
   posto: { titolo: "Casse di legno, bottiglie e campagna intorno",
     testo: "Siamo nella campagna dell'Oasi Ca' Granda, vicino al Parco Ittico Paradiso. Dentro legno e bottiglie ovunque, fuori i tavoli per le sere d'estate.",
     servizi: ["Tavoli all'aperto", "Parcheggio interno", "Accesso per disabili", "Asporto"] },
@@ -61,5 +61,6 @@ const CONFIG = {
     { voce: "Servizi", valore: "Tavoli fuori, parcheggio, accesso disabili, asporto", fonte: "Pagine Gialle, Restaurant Guru, Facebook", fatto: false },
     { voce: "Facebook e Instagram", valore: "Una pagina Facebook esiste, Instagram non trovato", fonte: "Verificare quale pagina gestisce davvero il locale", fatto: false },
     { voce: "Foto", valore: "Sono illustrative, prese dalla versione di Muse", fonte: "Origine e licenza non note: sostituirle con foto vere del locale prima di pubblicare", fatto: false },
+    { voce: "Prenotazioni e conteggio", valore: "Gruppi numerosi, giorni di festa e tempo di risposta da confermare; decidere come contare le richieste arrivate dal sito senza tracciare le visite", fonte: "I pulsanti hanno già l'attributo data-azione (chiama, prenota, whatsapp, mappe): manca solo la scelta su come raccogliere i conteggi rispettando la privacy", fatto: false },
     { voce: "Dati aziendali", valore: "Ragione sociale, partita IVA, email, per quanto si conservano i dati delle prenotazioni", fonte: "Servono a piè di pagina e nella privacy. Far rileggere il testo privacy a chi segue il locale", fatto: false } ]
 };

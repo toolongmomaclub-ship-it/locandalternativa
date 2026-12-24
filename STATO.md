@@ -19,7 +19,7 @@ Aggiornato il 24 dicembre 2026.
 - Il repository resta pubblico: qui niente esiti delle visite, prezzi dei pacchetti o dati di clienti.
 
 ## Aperto
-- Statistiche e conteggio delle prenotazioni: per ora nessuno. Il messaggio WhatsApp dice «dal sito», così il locale può contarle.
+- Statistiche e conteggio delle prenotazioni: per ora nessuno. Il messaggio WhatsApp dice «dal sito» e i pulsanti hanno `data-azione` (chiama, prenota, whatsapp, mappe, recensioni), così il conteggio si può aggiungere senza rifare la pagina, decidendo prima come farlo senza tracciare le visite.
 - Conferme del titolare: elenco `verifiche` in `sorgenti/config.js`.
 - Foto vere con permesso. Quelle attuali sono illustrative e di licenza non nota.
 - Versione online del gestionale con accesso: da decidere, con costi da approvare.
@@ -27,4 +27,4 @@ Aggiornato il 24 dicembre 2026.
 ## Lavori in corso
 | Lavoro | Chi | Ramo |
 |---|---|---|
-| Nessuno | | |
+| Migliorie al sito proposte da Muse (per Tommy), in attesa di approvazione di Andrea e di rigenerazione di `sito/` e `pronti/` | Muse | `muse/migliorie-sito` |
