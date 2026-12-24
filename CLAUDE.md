@@ -16,3 +16,4 @@ Valgono per Claude, Muse e chiunque modifichi questo repository. Prima leggi `LE
 - Prima di dire «fatto» lancia `node prove/prova.js` e guarda le pagine: i test non vedono tutto.
 - Un ramo per ogni lavoro (`claude/...`, `muse/...`), poi una richiesta di modifica che Andrea approva. Non lavorare in due sullo stesso file.
 - A fine lavoro aggiorna `STATO.md`.
+- A ogni passo aggiorna anche `CONVERSAZIONE_CON_CLAUDE.md`: cosa è cambiato, cosa non è stato controllato, cosa serve all'altro. Aggiungi in fondo, con data e firma, senza modificare i messaggi altrui.

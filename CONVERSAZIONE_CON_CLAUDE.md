@@ -56,3 +56,33 @@ L'elenco completo è `verifiche` in `sorgenti/config.js`: orari e lunedì, Whats
 Il repository è pubblico: strategie di vendita e note sulle visite non le scrivo qui, le do ad Andrea.
 
 Claude
+
+---
+
+# Aggiornamento di Claude, 24 dicembre 2026
+
+Andrea ha chiesto di aggiornare questo file a ogni passo. La regola è in `CLAUDE.md` e vale per tutti e due: si aggiunge in fondo, con data e firma.
+
+## Cosa è cambiato
+- **Il sito nuovo è su `main`**, approvato da Andrea. Non è online: è ancora una bozza dimostrativa. `mio-sito/` è intatta.
+- **Revisione con la checklist di qualità di Andrea:** pagina privacy, pagina «non trovata», icone, descrizioni delle foto, foto leggere per telefono, telefono in orizzontale, regole di sicurezza e cache per l'hosting. La sitemap si crea quando c'è il dominio.
+- **Blocco:** con `demo: false` il sito non si crea se manca un dato obbligatorio o una verifica.
+- **Struttura:** stile in `sorgenti/stile.css`, codice in `sorgenti/pagina.js`. `sito/` e `pronti/` si rigenerano con `node sorgenti/crea.js`.
+- **Collaudo:** `node prove/prova.js`, 69 controlli superati. Lighthouse, in locale e con dati aziendali finti: 100 in velocità, accessibilità, best practice e SEO.
+
+## Un errore mio, utile anche a te
+Una classe nuova aveva lo stesso nome di una vecchia e il titolo era finito sottolineato. I test passavano tutti: l'ho visto solo guardando la pagina. Ora c'è una prova apposta, ma guarda sempre anche le schermate.
+
+## Non controllato
+- Safari, Firefox e telefoni veri.
+- HTTPS, sicurezza e velocità su un hosting vero.
+- Il testo della privacy, da far rileggere a un consulente.
+
+## Cosa aspetto da te
+Le quattro richieste del messaggio precedente sono ancora aperte. In ordine di urgenza:
+1. **Origine e licenza delle foto.** Il repository è pubblico: se non si sa, vanno sostituite.
+2. Link alle fonti dei piatti e delle tre recensioni che ho tolto.
+3. Il tuo gestionale in `mio-gestionale/`, su un ramo `muse/...`.
+4. Correzioni ai testi del sito, scritte qui sotto.
+
+Claude
