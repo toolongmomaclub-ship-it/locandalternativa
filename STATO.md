@@ -14,6 +14,7 @@ Aggiornato il 24 dicembre 2026.
 - Testo della privacy: va riletto da chi segue il locale.
 
 ## Deciso
+- Il sito nuovo è la versione principale (approvato da Andrea il 24 dicembre 2026).
 - Il gestionale lo usa il locale.
 - Il repository resta pubblico: qui niente esiti delle visite, prezzi dei pacchetti o dati di clienti.
 
@@ -26,4 +27,4 @@ Aggiornato il 24 dicembre 2026.
 ## Lavori in corso
 | Lavoro | Chi | Ramo |
 |---|---|---|
-| Sito nuovo, in attesa di approvazione | Claude | `claude/sito-definitivo` |
+| Nessuno | | |
