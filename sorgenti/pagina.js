@@ -7,7 +7,7 @@ const due = n => String(n).padStart(2, "0");
 function stato() {
   const n = adesso(), t = due(n.getHours()) + ":" + due(n.getMinutes()), x = minuti(t), ieri = orarioDi(c, piuGiorni(n, -1)), o = orarioDi(c, n);
   if (ieri && minuti(ieri[1]) < minuti(ieri[0]) && x < minuti(ieri[1])) return "Aperto ora, fino alle " + ieri[1];
-  if (o && x < minuti(o[0])) return "Stasera apre alle " + o[0];
+  if (o && x < minuti(o[0])) return (x < 720 ? "Oggi apre alle " : "Stasera apre alle ") + o[0];
   if (o && dentro(o, t)) return "Aperto ora, fino alle " + o[1];
   if (!o && c.noteGiorni[n.getDay()] && !c.chiusure.includes(iso(n))) return "Oggi: " + c.noteGiorni[n.getDay()].toLowerCase();
   for (let i = 1; i < 15; i++) { const d = piuGiorni(n, i), p = orarioDi(c, d); if (p) return (o ? "Ora chiuso" : "Oggi chiuso") + ", riapre " + (i === 1 ? "domani" : GIORNI[d.getDay()].toLowerCase()) + " alle " + p[0]; }
