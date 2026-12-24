@@ -5,6 +5,7 @@
 - `pronti/gestionale-locale.html`: per il titolare. Prenotazioni, menu, orari, dati.
 - `pronti/gestionale-interno.html`: per Andrea e Tommaso. In più testi, foto, «Da verificare» e pubblicazione.
 - `sorgenti/config.js`: tutti i dati del cliente, in un solo file.
+- `prove/prova.js`: il collaudo automatico.
 - `mio-sito/`: la prima versione di Muse, da cui è nato questo sito.
 
 ## Modificare
@@ -14,10 +15,14 @@
 - Le modifiche nel gestionale restano in quel browser: non cambiano `config.js`.
 
 ## Pubblicare
-1. Completa `verifiche`, `azienda` (ragione sociale, partita IVA), `contatti.whatsapp` e `dominio` in `config.js`.
+1. Completa `verifiche`, `azienda` (ragione sociale, partita IVA, email, conservazione dei dati), `contatti.whatsapp` e `dominio` in `config.js`.
 2. Sostituisci tutte le foto con quelle vere.
-3. Metti `demo: false` e lancia `node sorgenti/crea.js`: spariscono gli avvisi, WhatsApp diventa vero e Google può trovare il sito.
-4. Carica il contenuto di `sito/` sull'hosting. Hosting e dominio sono da scegliere.
+3. Metti `demo: false` e lancia `node sorgenti/crea.js`: spariscono gli avvisi, WhatsApp diventa vero e Google può trovare il sito. Se manca qualcosa il comando si ferma e dice cosa.
+4. Carica il contenuto di `sito/` sull'hosting, compresi `_headers` e `.htaccess` (sicurezza e cache). Hosting e dominio sono da scegliere, con HTTPS incluso.
+5. Una volta online controlla PageSpeed, SSL Labs e Security Headers, poi registra il sito su Google Search Console e invia `sitemap.xml`.
+
+## Collaudare
+Dopo ogni modifica: `node sorgenti/crea.js`, poi `node prove/prova.js`. Servono Playwright e axe-core: `npm i --no-save playwright axe-core`, poi `npx playwright install chromium`.
 
 ## Quando il titolare cambia menu o orari
 Lui: Dati > Scarica le modifiche, e vi manda il file. Voi: Sito > Carica i dati, poi Scarica il sito e pubblicate.

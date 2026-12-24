@@ -10,10 +10,12 @@ const CONFIG = {
   frase: "Hamburger, carne alla griglia, taglieri da dividere e birre artigianali. In campagna, tra Milano e Lodi.",
   colori: { principale: "#15100c", accento: "#eba53c", chiaro: "#f6eddd" },
   fotoHero: "", // vuoto = hamburger; oppure un'altra foto
+  // descrizioni lette ad alta voce a chi non vede le foto
+  testiFoto: { hamburger: "Hamburger con patatine e due birre su un tagliere di legno", griglia: "Tagliata di carne alla griglia con sale e rosmarino", tagliere: "Tagliere di salumi con crostini, mozzarella e verdure sott'olio", spine: "Fila di spine per la birra sul bancone di legno" },
   contatti: { telefono: "334 706 9953", whatsapp: "", indirizzo: "Via Lodi 17, 26839 Villa Pompeiana, Zelo Buon Persico (LO)",
     mappa: "https://www.google.com/maps/search/?api=1&query=LocandAlternativa+Via+Lodi+17+Zelo+Buon+Persico",
     facebook: "https://www.facebook.com/people/LocandAlternativa/100039732345908/", instagram: "" },
-  azienda: { ragione: "", piva: "", email: "" }, // obbligatori per legge sul sito vero
+  azienda: { ragione: "", piva: "", email: "", conservazione: "" }, // obbligatori sul sito vero. conservazione: es. "30 giorni dopo la visita"
   recensioni: { media: 4.5, numero: 1487, fonte: "Google", data: "23 dicembre 2026",
     temi: ["Gli hamburger, con la carne cotta al punto giusto", "Bruschette e taglieri, meglio se in compagnia", "La scelta delle birre, anche fuori menù", "Il personale, giovane e gentile"] },
   menuNota: "Ogni sera ci sono anche proposte e birre fuori menù: chiedi in sala.",
@@ -59,5 +61,5 @@ const CONFIG = {
     { voce: "Servizi", valore: "Tavoli fuori, parcheggio, accesso disabili, asporto", fonte: "Pagine Gialle, Restaurant Guru, Facebook", fatto: false },
     { voce: "Facebook e Instagram", valore: "Una pagina Facebook esiste, Instagram non trovato", fonte: "Verificare quale pagina gestisce davvero il locale", fatto: false },
     { voce: "Foto", valore: "Sono illustrative, prese dalla versione di Muse", fonte: "Origine e licenza non note: sostituirle con foto vere del locale prima di pubblicare", fatto: false },
-    { voce: "Dati aziendali", valore: "Ragione sociale, partita IVA, email", fonte: "Servono a piè di pagina e nella privacy", fatto: false } ]
+    { voce: "Dati aziendali", valore: "Ragione sociale, partita IVA, email, per quanto si conservano i dati delle prenotazioni", fonte: "Servono a piè di pagina e nella privacy. Far rileggere il testo privacy a chi segue il locale", fatto: false } ]
 };

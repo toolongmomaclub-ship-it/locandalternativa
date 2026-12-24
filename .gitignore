@@ -4,3 +4,4 @@ node_modules/
 # esportazioni del gestionale: possono contenere dati di clienti
 dati-gestionale*.json
 modifiche-sito*.json
+node_modules/
